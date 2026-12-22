@@ -17,13 +17,13 @@ export default function(scene){
   // achievement plates
   const m=WINS.items.length,car=grp(g,0,CY-.86,0),picks=[],R0=3.05,plates=WINS.items.map((c,i)=>{const a=i/m*TAU,arm=grp(car);arm.rotation.y=a;const q=grp(arm,0,0,R0);const W=1.42,H=.92;add(q,slab(W,H,.07,.05,.014),metal('#2b3139',.32,{rep:1.2,brushed:true}),0,0,0,Math.PI/2);add(q,slab(W*.62,.12,.12,.02,.01),dk,0,-H/2-.03,-.02,Math.PI/2);const tx=canvasTex(1024,664,(x,w,h)=>{x.clearRect(0,0,w,h);mark(x,58,56,46,'#cfeee9');text(x,c.tag||c.name,w-58,98,44,'#cfe2e6','right',500,'normal');const p=fit(x,c.big.toUpperCase(),w-116,370);text(x,c.big.toUpperCase(),w/2,h/2+p*.34+38,p,'#fff','center')});const fm=new THREE.MeshBasicMaterial({map:tx,transparent:true,color:hdr('#e4fffa',.9)});add(q,new THREE.PlaneGeometry(W*.97,H*.97),fm,0,0,.037);const em=glow(ICE,1);add(q,box(W*.86,.008,.075),em,0,H/2,0);add(q,box(W*.86,.008,.075),em,0,-H/2,0);const pk=add(q,box(W,H,.2),new THREE.MeshBasicMaterial({visible:false}));picks.push([pk,i]);return{q,fm,em,a}});
   const du=dust(g,380,[-5,5,.3,6,-5,5],.016);shaft(g,.6,2.4,5.6,'#7fe8ff',.05,0,3,0);
-  let rot=.32,tt=0,wp=V();
+  let rot=.32,tt=0,sg=0,vt=0,wp=V();
   return{name:'achievements',port:[1,24],tags:false,root:g,floor:true,fog:['#02070a',.04],grid:.6,picks,drag:true,
     pose:{enter:[V(3.6,5.2,8),V(0,2.7,0)],view:[V(-.5,3.15,7.7),V(0,2.52,0)],exit:[V(0,2.75,1.6),V(0,2.75,-3)]},fov:40,shift:[.17,0],
     lights:{key:[[-4,7.4,6.4],[0,2,1],'#e0efff',480,.6],rim:[[4.4,5.4,-5],[0,2.4,0],'#a4efe6',260,.7],p:[[[0,2.75,0],'#9ff5ee',20,9],[[-5,1,2],BLUE,16,9],[[5,1.2,3],'#2f6bff',14,9]]},
     anchor:i=>plates[i].q.localToWorld(wp.set(0,.56,0)),facing:i=>{plates[i].q.getWorldPosition(wp);return wp.z>.8},focus:()=>[V(-.25,2.9,7),V(0,2.35,0)],
-    enter(){tt=0;rot=-.3},leave(){},click:id=>id,
-    tick(t,dt,x){tt+=dt;du.tick(t);cu.t.value=t;const pw=1+Math.sin(t*2.1)*.06;cu.k.value=pw*ss(0,1.6,tt)*.62;fl.material.color.copy(hdr('#5fe9e0',.24*pw));const v=x.calm?0:t;r1.rotation.set(v*.42,0,v*.31);r2.rotation.set(.9,v*.12,-v*.27+.4);r3.rotation.set(v*-.13+.35,v*.1,.5);
+    surge(){sg=1},enter(){tt=0;rot=-.3},leave(){},click:id=>id,
+    tick(t,dt,x){tt+=dt;du.tick(t);cu.t.value=t;const pw=1+Math.sin(t*2.1)*.06;if(tt>.8)sg=damp(sg,0,.55,dt);cu.k.value=pw*ss(0,1.6,tt)*(.62+sg*1.5);fl.material.color.copy(hdr('#5fe9e0',(.24+sg*.5)*pw));vt+=x.calm?0:dt*(1+sg*9);const v=vt;r1.rotation.set(v*.42,0,v*.31);r2.rotation.set(.9,v*.12,-v*.27+.4);r3.rotation.set(v*-.13+.35,v*.1,.5);
       if(x.sel>=0){const T=-plates[x.sel].a,q=T+Math.round((rot-T)/TAU)*TAU;rot=damp(rot,q,3.4,dt)}else if(x.drag)rot+=x.dx*.005;else if(!(x.hit&&x.hit.id>=0))rot+=x.calm?0:dt*.1;car.rotation.y=rot;
       plates.forEach(({q,fm,em},i)=>{const s=i===x.sel,h=x.hit&&x.hit.id===i,k=q.userData.k=damp(q.userData.k??.4,s||h?1:x.sel>=0?.14:.5,6,dt);q.position.z=damp(q.position.z,s?R0+.75:h?R0+.12:R0,4,dt);q.position.y=Math.sin(t*.7+i*1.7)*.05;fm.color.copy(hdr('#e8fffb',.16+k*.74));em.color.copy(hdr(ICE,.2+k*1.3))})}};
 }

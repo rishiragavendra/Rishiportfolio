@@ -21,7 +21,7 @@ export const ABOUT = {
     {name: 'SafeNServe', big: 'Web Developer Intern', text: 'Built responsive interfaces for safenserve.in, wired them to live REST APIs, and hunted defects down before release in an Agile team.', tags: ['JavaScript', 'REST APIs', 'Git', 'Agile'], link: ['Visit safenserve.in', 'https://safenserve.in']},
     {name: 'Yuva Technologies', big: 'Full Stack Intern', text: 'Full modules, end to end: schema, server routes, validation, front end. If it had a request and a response, I had my hands in it.', tags: ['Node.js', 'SQL', 'REST APIs', 'JavaScript']},
     {name: 'Education', big: 'B.E. CSE (Cyber Security), CGPA 8.41', text: 'Chennai Institute of Technology. Before that, 88% in Class XII at Narayana E Techno School and 89% in Class X at Velammal Vidyashram.'},
-    {name: 'Off the keyboard', big: 'District cricketer, U-16', text: 'Played for Chengalpattu district. Same instincts as security work: read the field, wait, then hit hard. Speaks English, Hindi and Tamil.'},
+    {name: 'Off the keyboard', big: 'District cricketer, U-16', text: 'Played for Chengalpattu district. Same instincts as security work: read the field, wait, then hit hard. Speaks English, Hindi and Tamil. One more thing: a picture remembers more than it shows. Ask mine.'},
   ]};
 export const SKILLS = {
   title: 'Arsenal', text: 'Six chips, all live. Pick one and see what it runs.',
@@ -65,4 +65,4 @@ export const WINS = {
     {name: '5x CTF finalist', tag: 'Capture the flag', big: '5X FINALIST', text: 'Five finals, including 4th of 1,500+ teams at Null Origin, top 10 at PINAKA, 8th at UNI6CTF and the finals at Zodiak, VIT Vellore.'},
   ]};
 export const GALLERY = {title: 'Gallery', text: 'Proof of the late nights. Drag across, pick one to open it.', items: []};
-export const CONNECT = {title: 'Make contact', text: 'Got a system that needs breaking, or an idea that needs building? Send a signal. I answer.'};
+export const CONNECT = {title: 'Make contact', text: 'Got a system that needs breaking, or an idea that needs building? Send a signal. I answer.', note: 'One of these dishes is blinking out of step.'};

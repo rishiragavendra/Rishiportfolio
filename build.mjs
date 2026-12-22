@@ -20,5 +20,5 @@ export function list(folder) {
 }
 fs.rmSync(out, {recursive: true, force: true});
 fs.mkdirSync(out);
-for (const f of ['index.html', 'css', 'js', 'assets', 'certifications', 'gallery']) fs.cpSync(path.join(root, f), path.join(out, f), {recursive: true});
+for (const f of ['index.html', 'css', 'js', 'assets', 'certifications', 'gallery', 'backup', 'robots.txt']) fs.cpSync(path.join(root, f), path.join(out, f), {recursive: true});
 for (const f of ['certifications', 'gallery']) { const l = list(f); fs.writeFileSync(path.join(out, f, 'list.json'), JSON.stringify(l)); console.log(`${f}: ${l.length} pictures`); }

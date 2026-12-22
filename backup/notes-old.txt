@@ -1,0 +1,7 @@
+note to self
+
+- moved the real backups off the web root
+- telling robots not to look here is not the same as locking the door
+- wrapped the word twice this time. once was embarrassing
+
+eHJsIDEgYnMgMzogdHViZmc=

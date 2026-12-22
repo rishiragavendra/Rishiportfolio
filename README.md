@@ -25,3 +25,7 @@ Keep the live projects at the top of the list.
 ## Put it online with Vercel
 Push this folder to GitHub and import it on vercel.com. `vercel.json` already has the settings, so change nothing.
 Every push runs `build.mjs`, which picks up new certificates and photos.
+
+## The terminal
+Press the ` key, or the blinking cursor on Home. Type `help`. Type `mission` for the flag hunt.
+The code is in `js/shell.js`. The flag is stored encrypted, so it is safe to keep this repo public.
