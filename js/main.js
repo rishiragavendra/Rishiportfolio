@@ -5,6 +5,7 @@ import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {ME,ABOUT,SKILLS,PROJECTS,CERTS,WINS,GALLERY,CONNECT} from './content.js';
 import {shell,solved} from './shell.js';
+import {curtain} from './opening.js';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const CALM=matchMedia('(prefers-reduced-motion:reduce)').matches,IDS=['home','about','skills','projects','certifications','achievements','gallery','contact'],LBL=['Home','About','Skills','Projects','Certifications','Achievements','Gallery','Contact'],DATA={about:ABOUT,skills:SKILLS,projects:PROJECTS,certifications:CERTS,achievements:WINS,gallery:GALLERY};
 
@@ -12,7 +13,7 @@ const CALM=matchMedia('(prefers-reduced-motion:reduce)').matches,IDS=['home','ab
 const folder=async(d,o)=>{const r=await fetch(`${d}/list.json`,{cache:'no-store'});if(!r.ok)throw 0;return r.json()};const read=()=>Promise.all(['certifications','gallery'].map(d=>folder(d).catch(()=>[])));
 const lists=await read(),sig=JSON.stringify(lists);CERTS.items=lists[0].map(f=>({name:f.name,by:f.issuer,date:f.date,text:f.text||'',more:f.link,src:'certifications/'+encodeURIComponent(f.file),view:'Open certificate'}));GALLERY.items=lists[1].map(f=>({name:f.name,text:f.text||'',src:'gallery/'+encodeURIComponent(f.file),view:'Open photo'}));
 // on your own PC the page refreshes itself when you add or remove a picture
-if(/^(localhost|127\.)/.test(location.hostname)&&!new URLSearchParams(location.search).has('test'))setInterval(async()=>{if(document.hidden)return;const n=await Promise.all(['certifications','gallery'].map(d=>folder(d).catch(()=>null)));if(n[0]&&n[1]&&JSON.stringify(n)!==sig)location.reload()},4000);
+if(/^(localhost|127\.)/.test(location.hostname)&&!new URLSearchParams(location.search).has('test'))setInterval(async()=>{if(document.hidden)return;const n=await Promise.all(['certifications','gallery'].map(d=>folder(d).catch(()=>null)));if(n[0]&&n[1]&&JSON.stringify(n)!==sig){sessionStorage.setItem('nofight',1);location.reload()}},4000);
 const TEST=new URLSearchParams(location.search).has('test');
 
 /* ---- page ---- */
@@ -107,8 +108,8 @@ function frame(dt){time+=dt;pt+=dt;const s=sets[cur];x.px=damp(x.px,seen||!touch
 async function warm(k){const o=[sets[k].root,hall.g,ground];renderer.setRenderTarget(composer.renderTarget1);const jobs=o.map(x=>renderer.compileAsync(x,camera,scene));renderer.setRenderTarget(null);try{await Promise.all(jobs)}catch{}
   const tex=new Set();sets[k].root.traverse(m=>{const q=m.material;if(!q)return;for(const v of Object.values(q))if(v&&v.isTexture)tex.add(v);if(q.uniforms)for(const u of Object.values(q.uniforms))if(u.value&&u.value.isTexture&&!u.value.isRenderTargetTexture)tex.add(u.value)});for(const t of tex){renderer.initTexture(t);await tick()}ready.add(k)}
 size();ui(null);
-const first=sets[location.hash.slice(1)]?location.hash.slice(1):'home';show(first);bar.style.width='82%';await tick();await warm(first);composer.render(0);cam.p.copy(CALM?goal(want).p:sets[first].pose.enter[0]);cam.l.copy(sets[first].pose.enter[1]);from.p.copy(cam.p);from.l.copy(cam.l);pt=0;phase='in';bar.style.width='100%';document.documentElement.classList.add('ready');
-let last=performance.now(),sl=0,fs=0,fr=0;
+const first=sets[location.hash.slice(1)]?location.hash.slice(1):'home';show(first);bar.style.width='82%';await tick();await warm(first);composer.render(0);cam.p.copy(CALM?goal(want).p:sets[first].pose.enter[0]);cam.l.copy(sets[first].pose.enter[1]);from.p.copy(cam.p);from.l.copy(cam.l);pt=0;phase='in';bar.style.width='100%';let sl=0,fs=0,fr=0;
 const rest=async()=>{for(const k of IDS)if(!ready.has(k)){await warm(k);await tick()}};
+if(!TEST)rest();await curtain();document.documentElement.classList.add('ready');let last=performance.now();
 if(TEST){await rest();window.T={term,go,pick,frame,sets,state:()=>({cur,sel,phase,dpr}),run(n,dt=1/30){for(let i=0;i<n;i++)frame(dt)},info:()=>renderer.info.render};window.READY=1}
-else{rest();renderer.setAnimationLoop(n=>{const raw=(n-last)/1000;last=n;if(document.hidden)return;frame(Math.min(raw,.05));if(++fr>50&&raw<.2&&phase==='idle'&&!dv.open){raw>.0235?sl++:raw<.0172&&fs++;if(sl+fs>70){if(sl>42&&dpr>.62){dpr=Math.max(.62,dpr*.82);size()}else if(fs>68&&dpr<maxD&&raw<.011){dpr=Math.min(maxD,dpr*1.12);size()}sl=fs=0}}});}
+else{renderer.setAnimationLoop(n=>{const raw=(n-last)/1000;last=n;if(document.hidden)return;frame(Math.min(raw,.05));if(++fr>50&&raw<.2&&phase==='idle'&&!dv.open){raw>.0235?sl++:raw<.0172&&fs++;if(sl+fs>70){if(sl>42&&dpr>.62){dpr=Math.max(.62,dpr*.82);size()}else if(fs>68&&dpr<maxD&&raw<.011){dpr=Math.min(maxD,dpr*1.12);size()}sl=fs=0}}});}
