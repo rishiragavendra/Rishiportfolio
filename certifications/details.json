@@ -1,0 +1,101 @@
+{
+ "Certified WAPT Practitioner - ThunderCipher": {
+  "date": "Nov 2026",
+  "text": "12-hour practical exam in web application attack, validation and exploitation."
+ },
+ "Certified VAPT Practitioner - ThunderCipher": {
+  "date": "Nov 2026",
+  "text": "12-hour practical exam in network pentesting and privilege escalation."
+ },
+ "CyberOps Associate - Cisco": {
+  "date": "Nov 2026",
+  "text": "SOC fundamentals, intrusion analysis and incident response."
+ },
+ "Certified Cybersecurity Awareness - The Cyber Ledger": {
+  "date": "Dec 2026",
+  "text": "Cleared on the first attempt with 85%.",
+  "link": "https://thecyberledger.org/verify/TCL-CERT-A3-B00D4C96E3"
+ },
+ "Google AI Professional Certificate - Google": {
+  "date": "Dec 2026",
+  "text": "The full Google AI programme, from fundamentals to building apps.",
+  "link": "https://www.coursera.org/account/accomplishments/specialization/S8GYZ2EE6ISR"
+ },
+ "Cybersecurity Analyst Job Simulation - TCS": {
+  "date": "Dec 2026",
+  "text": "Identity and access management strategy, through Forage."
+ },
+ "Cybersecurity Job Simulation - Mastercard": {
+  "date": "Dec 2026",
+  "text": "Designed a phishing simulation and read the results, through Forage."
+ },
+ "Cyber Job Simulation - Deloitte": {
+  "date": "Oct 2026",
+  "text": "Web log analysis and breach investigation, through Forage."
+ },
+ "Networking Basics - Cisco": {
+  "date": "Nov 2026",
+  "text": "TCP/IP, OSI, addressing, subnetting and troubleshooting."
+ },
+ "Introduction to Cybersecurity - Cisco": {
+  "date": "Oct 2026",
+  "text": "Threats, attacks and the defences that answer them.",
+  "link": "https://www.netacad.com/certificates/?issuanceId=26fa39d1-f841-4f72-8ffc-530d47d37359"
+ },
+ "Introduction to Internet of Things - NPTEL": {
+  "date": "Oct 2026",
+  "text": "Elite certificate, 82% in a 12-week proctored course."
+ },
+ "AI for App Building - Google": {
+  "date": "Dec 2026",
+  "link": "https://www.coursera.org/verify/SWCM82GXDDUQ"
+ },
+ "AI for Data Analysis - Google": {
+  "date": "Dec 2026",
+  "link": "https://www.coursera.org/verify/YOU3BCUMWYRG"
+ },
+ "AI for Content Creation - Google": {
+  "date": "Dec 2026",
+  "link": "https://www.coursera.org/verify/O5XCIYYG68B9"
+ },
+ "AI for Writing and Communicating - Google": {
+  "date": "Dec 2026",
+  "link": "https://www.coursera.org/verify/5XLT6LEYRYAE"
+ },
+ "AI for Research and Insights - Google": {
+  "date": "Dec 2026",
+  "link": "https://www.coursera.org/verify/AV01B2BVS2BJ"
+ },
+ "AI for Brainstorming and Planning - Google": {
+  "date": "Dec 2026",
+  "link": "https://www.coursera.org/verify/1X44I35STUDV"
+ },
+ "AI Fundamentals - Google": {
+  "date": "Dec 2026",
+  "link": "https://www.coursera.org/verify/HTMHVG4JP4MG"
+ },
+ "Programming with JavaScript - Meta": {
+  "date": "Oct 2026",
+  "link": "https://www.coursera.org/verify/J9PWCQMQ3M4W"
+ },
+ "HTML and CSS in depth - Meta": {
+  "date": "Oct 2026",
+  "link": "https://www.coursera.org/verify/48AGSZTFD23Z"
+ },
+ "Version Control - Meta": {
+  "date": "Oct 2026",
+  "link": "https://www.coursera.org/verify/JRHQAQ1KULE8"
+ },
+ "Introduction to Front-End Development - Meta": {
+  "date": "Oct 2026",
+  "link": "https://www.coursera.org/verify/AZ1KBZ78V88M"
+ },
+ "C++ Practice - CodeChef": {
+  "date": "May 2026",
+  "text": "Every problem in the C++ practice track, solved.",
+  "link": "https://www.codechef.com/certificates/public/17bf284"
+ },
+ "Python Essentials 1 - Cisco": {
+  "text": "Core Python, built with the Python Institute."
+ }
+}

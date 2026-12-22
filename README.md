@@ -1,0 +1,27 @@
+# Rishi Ragavendra R, 3D portfolio
+
+## Run it
+Double-click **run.bat**. Your browser opens by itself. Nothing needs to be installed. Keep the black window open while you look at the site.
+
+## Add a certificate
+1. Put the picture in the **certifications** folder. PNG, JPG and WEBP all work.
+2. The file name is what the site shows. Add the issuer after a dash if you want it shown too:
+   `CEH Practical - EC-Council.png`
+3. Done. On your PC the page refreshes itself. Online, it updates when you push.
+
+New certificates appear first. For a date, a line of text or a "Verify" link, add the file name to `certifications/details.json`. This is optional. Photos can have a line of text the same way in `gallery/details.json`.
+
+## Add photos
+Same thing with the **gallery** folder. The file name becomes the title.
+
+## Change words, projects or achievements
+Everything is in **js/content.js**. To add a live project, copy one of the first four and set `live`, `shot` (a screenshot in `assets/live`) and `repo`.
+Keep the live projects at the top of the list.
+
+## Change your photo or resume
+- Resume: replace `assets/Rishi_Ragavendra_R_Resume.pdf`, keeping the same name.
+- Portrait: replace `assets/rishi-cutout.png` with a transparent PNG, 4:5 shape.
+
+## Put it online with Vercel
+Push this folder to GitHub and import it on vercel.com. `vercel.json` already has the settings, so change nothing.
+Every push runs `build.mjs`, which picks up new certificates and photos.
