@@ -32,11 +32,11 @@ export default function(scene,hall){
   const fan=[-1,1].map(s=>{const f=grp(bd,s*1.12,.022,-.5);add(f,cyl(.25,.25,.024,48),ti2);add(f,new THREE.TorusGeometry(.25,.008,8,60),glow(ICE,1.4),0,.013,0,Math.PI/2);const r=grp(f,0,.016,0);for(let i=0;i<16;i++)add(r,box(.16,.012,.012),dk,Math.cos(i/16*TAU)*.13,0,Math.sin(i/16*TAU)*.13,0,-i/16*TAU+.5);return r});for(const s of[-.98,0,.98])add(bd,slab(.92,.72,.024,.04,.006),metal('#1c2027',.42,{rep:.6}),s,0,.52);
   add(L0,slab(W-.02,D-.02,.02,.1,.006),ti2,0,.011,0);let ex=0;
   let open=0;const inv=new THREE.Matrix4(),q=V();
-  return{name:'intro',outTime:1.35,port:[1.75,6],root:g,floor:true,fog:['#02060a',.052],grid:1,
+  return{name:'intro',outTime:.95,port:[1.75,6],root:g,floor:true,fog:['#02060a',.052],grid:1,
     pose:{enter:[V(-2.6,2.9,7.4),V(0,1.1,0)],view:[V(-1.5,2.32,5.35),V(0,1.5,-.25)],exit:[V(.1,1.62,1.15),V(0,1.36,-.5)]},fov:36,shift:[.17,.02],
     lights:{key:[[-2.6,4.7,3],[0,.9,0],'#dcefff',150,.5],rim:[[3.4,4.3,-3.6],[.2,.9,0],'#a9f3ea',62,.6],p:[[[-3,1.5,-2.2],BLUE,16,9],[[0,1.7,.4],'#6fe8dc',1.6,4],[[2.6,.6,2.8],'#2a62ff',5,7]]},
     picks:[[screen,'go'],[kp,'keys']],
     enter(){open=0;ex=0;ku.w.value=-9;hall.g.visible=true;hall.level(.55)},leave(){hall.g.visible=false},
     click(id,hit){if(id=='keys'){ku.w.value=ku.t.value;return}return'skills'},
-    tick(t,dt,x){hall.tick(t);open=Math.min(1,open+dt/2.1);const o=x.calm?1:1-Math.pow(1-ss(.08,1,open),2);lid.rotation.x=-1.92*o;su.t.value=t;su.on.value=ss(.55,1,open)*1;ku.on.value=ss(.5,1,open);ku.t.value=t;ex=x.out>0?ss(0,.62,x.out):x.tease?damp(ex,.12,5,dt):damp(ex,0,5,dt);L.position.y=ex*1.05;L.rotation.z=ex*.05;bd.position.y=.045+ex*.44;be.color.copy(hdr('#fff',ex*2.1));fan.forEach(f=>f.rotation.y+=dt*(4+ex*22));L0.rotation.y=damp(L0.rotation.y,.16+x.px*.16-ex*.2,3,dt);if(x.hit&&x.hit.id=='keys'){q.copy(x.hit.point);kp.worldToLocal(q);ku.p.value.lerp(q,.25)}else ku.p.value.lerp(q.set(ku.p.value.x,-3,0),.03)}};
+    tick(t,dt,x){hall.tick(t);open=Math.min(1,open+dt/2.1);const o=x.calm?1:1-Math.pow(1-ss(.08,1,open),2);lid.rotation.x=-1.92*o;su.t.value=t;su.on.value=ss(.55,1,open)*1;ku.on.value=ss(.5,1,open);ku.t.value=t;ex=x.out>0?Math.max(ex,.12*ss(0,.8,x.out)):x.tease?damp(ex,.12,5,dt):damp(ex,0,5,dt);L.position.y=ex*1.05;L.rotation.z=ex*.05;bd.position.y=.045+ex*.44;be.color.copy(hdr('#fff',ex*2.1));fan.forEach(f=>f.rotation.y+=dt*(4+ex*22));L0.rotation.y=damp(L0.rotation.y,.16+x.px*.16-ex*.2,3,dt);if(x.hit&&x.hit.id=='keys'){q.copy(x.hit.point);kp.worldToLocal(q);ku.p.value.lerp(q,.25)}else ku.p.value.lerp(q.set(ku.p.value.x,-3,0),.03)}};
 }

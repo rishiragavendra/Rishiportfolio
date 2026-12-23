@@ -26,11 +26,11 @@ export default function(scene){
   add(g,rbox(1.9,.02,9,.005),metal('#22272e',.4,{rep:2}),0,.012,2.6);for(const s of[-1,1])add(g,box(.02,.02,9),glow(ICE,.9),s*.98,.02,2.6);const du=dust(g,260,[-4,4,.2,4.5,-6,5]);shaft(g,.5,1.9,4.6,'#a9e4ff',.05,0,2.9,-4);
   let o=0,rot=0,vr=0;const wp=V();
   return{name:'certifications',root:g,floor:true,fog:['#020508',.045],grid:1,picks,tags:false,drag:true,port:[1.12,22],
-    pose:{enter:[V(1.2,1.9,8.6),V(0,2.2,-1)],view:[V(-.15,2.12,2.6),V(0,1.98,-3.5)],exit:[V(0,2,-1.7),V(0,2,-9)]},fov:42,shift:[.15,0],enterTime:3.4,
+    pose:{enter:[V(1.2,1.9,8.6),V(0,2.2,-1)],view:[V(-.15,2.12,2.6),V(0,1.98,-3.5)],exit:[V(0,2,-1.7),V(0,2,-9)]},fov:42,shift:[.15,0],
     lights:{key:[[3.6,6,6.5],[-.3,2.1,-1],'#e0efff',520,.62],rim:[[0,5.1,-1.9],[0,1.2,-4.6],'#dff4ff',150,.95],p:[[[0,1,-3],'#54e9d2',7,7],[[-5,2,3.5],BLUE,22,10],[[2.9,1,-2.2],'#3b78ff',7,6]]},
     anchor:i=>slabs[i].q.localToWorld(wp.set(0,H/2,0)),focus:()=>[V(-.1,2.08,1.75),V(0,2.0,-3)],
-    enter(x){o=x.calm?1:0},leave(){},click:id=>id,
+    enter(x){o=x.calm?1:.8},leave(){},click:id=>id,
     tick(t,dt,x){du.tick(t);o=Math.min(1,o+dt/3.1);const un=ss(0,.36,o),op=ss(.3,1,o);wheel.rotation.z=-un*4.4;gears.rotation.z=un*.5;bolts.children.forEach(b=>b.children.forEach((c,k)=>c.position.x=(k?2.17:1.9)-un*.24));hinge.rotation.y=-op*1.95;
-      if(x.sel>=0&&slabs[x.sel]){const T=-slabs[x.sel].q.userData.a;rot=damp(rot,T+Math.round((rot-T)/TAU)*TAU,3.6,dt);vr=0}else if(x.drag){rot+=x.dx*.0042;vr=x.dx*.0042/Math.max(dt,.008)}else{vr=damp(vr,x.calm||x.hit?0:.07,1.8,dt);rot+=vr*dt}ring.rotation.y=rot+(1-ss(.35,1,o))*-1.6;ax.rotation.y=-rot*.5;
+      if(x.sel>=0&&slabs[x.sel]){const T=-slabs[x.sel].q.userData.a;rot=damp(rot,T+Math.round((rot-T)/TAU)*TAU,3.6,dt);vr=0}else if(x.drag){rot+=x.dx*.0042;vr=x.dx*.0042/Math.max(dt,.008)}else{vr=damp(vr,x.calm||x.hit?0:.03,1.8,dt);rot+=vr*dt}ring.rotation.y=rot+(1-ss(.35,1,o))*-1.6;ax.rotation.y=-rot*.5;
       slabs.forEach(({q,m,em},i)=>{const s=i===x.sel,h=x.hit&&x.hit.id===i&&x.sel<0,u=q.userData,k=u.k=damp(u.k??.4,s?1:h?.95:x.sel>=0?.13:.6,6,dt);u.r=damp(u.r,s?RR+1.12:h?RR+.14:RR,4,dt);q.position.set(Math.sin(u.a)*u.r,damp(q.position.y||u.y,s?2.03:u.y,4,dt),Math.cos(u.a)*u.r);q.rotation.y=u.a+(s?x.px*.3:0);q.scale.setScalar(damp(q.scale.x,s?1.32/k0:1,4,dt));const on=ss(.4,.75,o);if(m.map)m.color.setScalar((.1+k*.62)*on);em.color.copy(hdr(ICE,(.18+k*1.1)*on))})}};
 }

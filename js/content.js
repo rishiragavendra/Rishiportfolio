@@ -19,7 +19,7 @@ export const ME = {
   linkedin: 'https://www.linkedin.com/in/rishi-ragavendra-rajasekaran-b93801381/',
 };
 export const ABOUT = {
-  title: 'Every lock is a dare',
+  title: 'I build software, then I try to break it',
   text: "I'm a computer science undergraduate specialising in cyber security at Chennai Institute of Technology. I build full-stack applications, APIs and IoT systems, and I sharpen my security work through CTFs, bug bounties and hands-on pentest exams. I'm looking for a software engineering internship where secure code matters.",
   items: [
     {name: 'SafeNServe', big: 'Web Developer Intern', text: 'Built responsive, cross-browser interfaces for safenserve.in and connected them to REST APIs. Debugged and tested features before release, working in Agile sprints with regular reviews.', tags: ['HTML and CSS', 'JavaScript', 'REST APIs', 'Git', 'Agile'], link: ['Visit safenserve.in', 'https://safenserve.in']},
@@ -27,15 +27,16 @@ export const ABOUT = {
     {name: 'Education', big: 'B.E. CSE (Cyber Security), CGPA 8.41', text: 'Chennai Institute of Technology. Before that, 88% in Class XII at Narayana E Techno School and 89% in Class X at Velammal Vidyashram.'},
     {name: 'Off the keyboard', big: 'District cricketer, U-16', text: 'Played for Chengalpattu district. Same instincts as security work: read the field, wait, then commit. I speak English, Hindi and Tamil. One more thing: a picture remembers more than it shows. Ask mine.'},
   ]};
+/* used: the projects shown for a skill, by name. Their repos and live links come from PROJECTS below. */
 export const SKILLS = {
-  title: 'Arsenal', text: 'Six areas I work in. Pick a chip to see the tools and the projects behind it.',
+  title: 'Skills', text: 'Pick one to see the tools I use and the projects I built with it.',
   items: [
     {name: 'Offensive security', short: 'OFFSEC', text: 'VAPT and WAPT certified, each through a 12-hour practical. I find the flaw, prove it, and write the report that gets it fixed.', tags: ['Burp Suite', 'Nmap', 'Wireshark', 'Metasploit', 'Linux'], used: ['MandateTrail', 'EXIT', 'TRACE']},
-    {name: 'Full stack', short: 'STACK', text: 'From database schema to interface: APIs, dashboards and deployment.', tags: ['React', 'Next.js', 'Node.js', 'Express', 'FastAPI', 'PostgreSQL', 'MongoDB'], used: ['Honey Chain', 'METRA', 'AuraCampus']},
-    {name: 'AI and ML', short: 'AI / ML', text: 'Models that have to explain themselves. Credit scores, flood risk and grid demand, each with the reasons attached.', tags: ['Python', 'XGBoost', 'SHAP', 'GeoPandas'], used: ['Green Grid Allocator', 'CredEcho', 'FloodFax AI']},
+    {name: 'Full stack', short: 'STACK', text: 'From database schema to interface: APIs, dashboards and deployment.', tags: ['React', 'Next.js', 'Node.js', 'Express', 'FastAPI', 'PostgreSQL', 'MongoDB'], used: ['EXIT', 'Honey Chain', 'METRA', 'MandateTrail', 'CredEcho', 'FloodFax AI', 'AuraCampus', 'Abyssal Sync']},
+    {name: 'AI and ML', short: 'AI / ML', text: 'Models that have to explain themselves. Credit scores, flood risk and grid demand, each with the reasons attached.', tags: ['Python', 'XGBoost', 'SHAP', 'GeoPandas'], used: ['Green Grid Allocator', 'CredEcho', 'The Pink Citadel', 'CareGuard', 'FloodFax AI', 'TRACE']},
     {name: 'Blockchain', short: 'CHAIN', text: 'Contracts where cheating leaves a mark. Role-gated custody, passkey smart accounts, and tests that try to rob them.', tags: ['Solidity', 'Hardhat', 'ERC-4337', 'WebAuthn'], used: ['EXIT', 'Honey Chain']},
-    {name: 'Languages', short: 'CODE', text: 'The languages I work in, from systems code to web services.', tags: ['C', 'C++', 'Python', 'Java', 'TypeScript', 'SQL'], used: ['Green Grid Desktop', 'OS Lab', 'METRA']},
-    {name: 'Problem solving', short: 'DSA', text: '400 problems solved on LeetCode, with a contest rating of 1622.', tags: ['Algorithms', 'Data structures', 'DBMS', 'Networks', 'Operating systems'], used: ['OS Lab', 'Abyssal Sync']},
+    {name: 'Languages', short: 'CODE', text: 'The languages I work in, from systems code to web services.', tags: ['C', 'C++', 'Python', 'Java', 'TypeScript', 'SQL'], used: ['METRA', 'CareGuard', 'Green Grid Desktop', 'OS Lab']},
+    {name: 'Problem solving', short: 'DSA', text: '400 problems solved on LeetCode, with a contest rating of 1622.', tags: ['Algorithms', 'Data structures', 'DBMS', 'Networks', 'Operating systems'], used: ['OS Lab', 'CareGuard', 'Abyssal Sync']},
   ]};
 const gh = r => 'https://github.com/rishiragavendra/' + r;
 /* live: the deployed site. shot: its picture. embed:false = that site blocks being shown inside other pages.

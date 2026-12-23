@@ -18,6 +18,12 @@ Same thing with the **gallery** folder. The file name becomes the title.
 Everything is in **js/content.js**. To add a live project, copy one of the first four and set `live`, `shot` (a screenshot in `assets/live`) and `repo`.
 Keep the live projects at the top of the list. `cat` is the line under the name and `featured: true` marks a flagship.
 
+## Skills page
+Each skill in `js/content.js` has a `used` list of project names. Clicking the skill shows those projects with their repo, live site and case study.
+
+## Motion
+`PACE` in `js/main.js` sets how fast the scenes drift (1 is twice as fast as now).
+
 ## Case studies
 They are in **js/cases.js**, one block per project. A field you leave out does not show. Add `role: 'What you did'` to say which part was yours.
 
