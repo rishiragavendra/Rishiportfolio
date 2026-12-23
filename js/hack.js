@@ -1,5 +1,6 @@
 // The opening: scan a network, dive through its firewalls, crack the lock, and the name decrypts. All drawn in code.
 // It runs in its own thread (see opening.js), so it stays smooth while the 3D site loads behind it.
+import {LET,WORD,WW,skew} from './letters.js';
 const ICE='#7ff5dc',BLUE='#3b7bff',RED='#ff4d42',PALE='#eafffa',PI=Math.PI,TAU=PI*2,{sin,cos,min,max,abs,floor,hypot,pow}=Math;
 const cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,mix=(a,b,k)=>a+(b-a)*k,ss=(a,b,v)=>{v=cl((v-a)/(b-a));return v*v*(3-2*v)},out=k=>1-pow(1-cl(k),4),rnd=i=>{const v=sin(i*127.1+11.7)*43758.5453;return v-floor(v)};
 const HEX='0123456789ABCDEF',hex=i=>HEX[floor(rnd(i)*16)],MONO='Consolas,Menlo,"DejaVu Sans Mono",monospace';
@@ -14,8 +15,6 @@ const LINK=[];N.forEach((p,i)=>{N.map((q,j)=>[hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2
 const TAGS=[[7,'22 ssh'],[23,'443 https'],[41,'53 dns'],[66,'8080 http'],[90,'5432 postgres'],[118,'25 smtp']];
 
 /* ---- the name: slanted letters that match the /// logo ---- */
-const LET={R:[[[0,0],[.5,0],[.63,.13],[.63,.45],[.53,.56],[.65,1],[.43,1],[.33,.61],[.21,.61],[.21,1],[0,1]],[[.21,.19],[.21,.43],[.42,.43],[.42,.19]]],I:[[[0,0],[.21,0],[.21,1],[0,1]]],S:[[[.13,0],[.63,0],[.63,.19],[.21,.19],[.21,.4],[.5,.4],[.63,.53],[.63,.87],[.5,1],[0,1],[0,.81],[.42,.81],[.42,.6],[.13,.6],[0,.47],[0,.13]]],H:[[[0,0],[.21,0],[.21,.4],[.42,.4],[.42,0],[.63,0],[.63,1],[.42,1],[.42,.6],[.21,.6],[.21,1],[0,1]]]};
-const WORD=[];{let x=0;for(const c of'RISHI'){WORD.push([c,x]);x+=(c==='I'?.21:.63)+.13}}const WW=3.06,skew=(x,y)=>[x+(1-y)*.23,y];
 const wordPath=()=>{const p=new Path2D();for(const[c,x]of WORD)for(const s of LET[c]){s.forEach((v,i)=>{const q=skew(v[0]+x,v[1]);i?p.lineTo(...q):p.moveTo(...q)});p.closePath()}return p};
 const inside=(s,x,y)=>{let r=false;for(let i=0,j=s.length-1;i<s.length;j=i++){const a=s[i],b=s[j];if(a[1]>y!==b[1]>y&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])r=!r}return r};
 const CS=.0525,CELLS=[];WORD.forEach(([c,x],li)=>{for(let i=0;i<13;i++)for(let j=0;j<19;j++){const u=(i+.5)*CS,v=(j+.5)/19;if(LET[c].reduce((r,s)=>r!==inside(s,u,v),false))CELLS.push([u+x,v,li,CELLS.length])}});

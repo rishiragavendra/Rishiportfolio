@@ -19,8 +19,10 @@ export const ME = {
   linkedin: 'https://www.linkedin.com/in/rishi-ragavendra-rajasekaran-b93801381/',
 };
 export const ABOUT = {
-  title: 'I build software, then I try to break it',
-  text: "I'm a computer science undergraduate specialising in cyber security at Chennai Institute of Technology. I build full-stack applications, APIs and IoT systems, and I sharpen my security work through CTFs, bug bounties and hands-on pentest exams. I'm looking for a software engineering internship where secure code matters.",
+  title: "Hi, I'm Rishi.",
+  text: "I study cyber security in Chennai. I build full-stack apps, then test them the way an attacker would. I'm looking for a software engineering internship.",
+  // the four lines on the About page. The items below are the longer version, used by the terminal and search engines.
+  facts: [['Education', 'B.E. CSE (Cyber Security), CGPA 8.41'], ['SafeNServe', 'Web Developer Intern'], ['Yuva Technologies', 'Full Stack Intern'], ['Certified', 'VAPT and WAPT, ThunderCipher']],
   items: [
     {name: 'SafeNServe', big: 'Web Developer Intern', text: 'Built responsive, cross-browser interfaces for safenserve.in and connected them to REST APIs. Debugged and tested features before release, working in Agile sprints with regular reviews.', tags: ['HTML and CSS', 'JavaScript', 'REST APIs', 'Git', 'Agile'], link: ['Visit safenserve.in', 'https://safenserve.in']},
     {name: 'Yuva Technologies', big: 'Full Stack Intern', text: 'Built complete modules from end to end: database schema, server routes, validation and front end.', tags: ['Node.js', 'SQL', 'REST APIs', 'JavaScript']},
