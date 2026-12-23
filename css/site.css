@@ -58,7 +58,7 @@ h1{word-spacing:.09em;font-size:clamp(60px,min(7.9vw,17vh),134px)}h2{font-size:c
 @media(max-width:760px),(max-aspect-ratio:1/1){#term{inset:auto 0 0;width:100%;max-width:none;height:56dvh}.tq{display:flex;gap:8px;padding:0 14px 12px}.tq button{padding:0 14px;background:#ffffff17;font-size:15px}.hunt{margin-top:6px}}
 @media(prefers-reduced-motion:reduce){#cur{animation:none}*{transition-duration:.01s!important;animation-duration:.01s!important}}
 #op{position:fixed;inset:0;z-index:20}#op button{position:absolute;right:clamp(12px,3.4vw,56px);bottom:max(10px,env(safe-area-inset-bottom));padding:0 14px;color:#d6e3e7;mix-blend-mode:difference}#op button:hover{color:#fff}
-.fight #load{visibility:hidden}.cut #load{transition:none;opacity:0;visibility:hidden}
+.playing #load{visibility:hidden}.cut #load{transition:none;opacity:0;visibility:hidden}
 
 /* ---- text over the scenes: a soft edge keeps it readable without dimming the 3D ---- */
 section,nav a,#snd,.brand{text-shadow:0 0 14px #010407,0 1px 3px #010407b0}section .btn,.tags,.list.long button{text-shadow:none}
@@ -86,3 +86,5 @@ header{padding-left:max(clamp(18px,3.4vw,56px),env(safe-area-inset-left));paddin
 @media(max-width:760px),(max-height:560px){#s-home .lg{display:none}#s-home .sm{display:inline!important}}
 .motto{padding-bottom:10px}
 @media(max-width:480px){#s-home .row,.detail .row{gap:8px}#s-home .btn{padding:0 clamp(9px,3.4vw,14px);font-size:15px}.detail .row .btn{padding:0 14px;font-size:15px}.role{font-size:min(19px,4.7vw)}}
+/* About: a quiet patch behind the words */
+@media(min-width:761px) and (min-aspect-ratio:1/1) and (min-height:561px){#s-about::before{content:"";position:absolute;z-index:-1;inset:-70px -110px -90px -80px;pointer-events:none;background:linear-gradient(90deg,#02070ae6 55%,#02070a00)}}

@@ -34,6 +34,6 @@ If your web address changes, replace the old one in `index.html`, `robots.txt`, 
 Press the ` key, or the blinking cursor on Home. Type `help`. Type `mission` for the flag hunt.
 The code is in `js/shell.js`. The flag is stored encrypted, so it is safe to keep this repo public.
 
-## The opening fight
+## The opening
 It plays when the site opens on Home, and anyone can skip it. It is skipped for links straight to a section and for visitors who ask for less motion.
-The drawing and timing are in `js/fight.js`. To turn it off, set `PLAY` to `false` in `js/opening.js`.
+The drawing and timing are in `js/hack.js`. To turn it off, set `PLAY` to `false` in `js/opening.js`.

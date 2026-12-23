@@ -15,7 +15,7 @@ const CALM=matchMedia('(prefers-reduced-motion:reduce)').matches,IDS=['home','ab
 const folder=async(d,o)=>{const r=await fetch(`${d}/list.json`,{cache:'no-store'});if(!r.ok)throw 0;return r.json()};const read=()=>Promise.all(['certifications','gallery'].map(d=>folder(d).catch(()=>[])));
 const lists=await read(),sig=JSON.stringify(lists);CERTS.items=lists[0].map(f=>({name:f.name,by:f.issuer,date:f.date,cid:f.id,text:f.text||'',more:f.link,src:'certifications/'+encodeURIComponent(f.file),view:'Open certificate'}));GALLERY.items=lists[1].map(f=>({name:f.name,text:f.text||'',src:'gallery/'+encodeURIComponent(f.file),view:'Open photo'}));
 // on your own PC the page refreshes itself when you add or remove a picture
-if(/^(localhost|127\.)/.test(location.hostname)&&!new URLSearchParams(location.search).has('test'))setInterval(async()=>{if(document.hidden)return;const n=await Promise.all(['certifications','gallery'].map(d=>folder(d).catch(()=>null)));if(n[0]&&n[1]&&JSON.stringify(n)!==sig){sessionStorage.setItem('nofight',1);location.reload()}},4000);
+if(/^(localhost|127\.)/.test(location.hostname)&&!new URLSearchParams(location.search).has('test'))setInterval(async()=>{if(document.hidden)return;const n=await Promise.all(['certifications','gallery'].map(d=>folder(d).catch(()=>null)));if(n[0]&&n[1]&&JSON.stringify(n)!==sig){sessionStorage.setItem('noopening',1);location.reload()}},4000);
 const TEST=new URLSearchParams(location.search).has('test');
 
 /* ---- page ---- */
