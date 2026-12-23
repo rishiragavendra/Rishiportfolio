@@ -1,6 +1,7 @@
 // Vercel runs this on every push. It lists the pictures in certifications/, competitions/ and gallery/, then copies the site to dist/.
 import fs from 'node:fs';
 import path from 'node:path';
+import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 const root = path.dirname(fileURLToPath(import.meta.url)), out = path.join(root, 'dist');
 
@@ -22,6 +23,14 @@ fs.rmSync(out, {recursive: true, force: true});
 fs.mkdirSync(out);
 for (const f of ['index.html', 'css', 'js', 'assets', 'certifications', 'competitions', 'gallery', 'backup', 'robots.txt', 'sitemap.xml']) fs.cpSync(path.join(root, f), path.join(out, f), {recursive: true});
 for (const f of ['certifications', 'competitions', 'gallery']) { const l = list(f); fs.writeFileSync(path.join(out, f, 'list.json'), JSON.stringify(l)); console.log(`${f}: ${l.length} pictures`); }
+
+// Scripts and styles get a new address whenever they change, so a browser can never mix an old file with a new one.
+{ const h = createHash('sha256'), walk = d => { for (const f of fs.readdirSync(d).sort()) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) { if (f !== 'vendor') walk(p); } else h.update(f).update(fs.readFileSync(p)); } };
+  walk(path.join(root, 'js')); walk(path.join(root, 'css')); const v = h.digest('hex').slice(0, 10), page = path.join(out, 'index.html');
+  for (const d of ['js', 'css']) fs.cpSync(path.join(root, d), path.join(out, 'v', v, d), {recursive: true, filter: s => path.basename(s) !== 'vendor'});
+  fs.cpSync(path.join(root, 'assets', 'fonts'), path.join(out, 'v', v, 'assets', 'fonts'), {recursive: true});
+  let s = fs.readFileSync(page, 'utf8'); for (const f of ['js/opening.js', 'js/main.js', 'css/site.css']) { if (!s.includes(`"${f}"`)) throw Error(`index.html no longer loads ${f}`); s = s.replaceAll(`"${f}"`, `"v/${v}/${f}"`); }
+  fs.writeFileSync(page, s); console.log('version ' + v); }
 
 // The same words as plain HTML, for search engines and for visitors without JavaScript.
 try {

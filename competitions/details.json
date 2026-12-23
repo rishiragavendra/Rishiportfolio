@@ -9,35 +9,14 @@
   "date": "Sep 2026",
   "text": "4th of 1,500+ teams in a 24-hour international CTF."
  },
- "Pinaka CTF - NFSU Chennai": {
-  "award": "Top 10 finalist",
-  "date": "Dec 2026",
-  "text": "With team Cyber Titans."
- },
- "SBI Hackathon - Global Fintech Fest": {
-  "award": "Shortlisted",
-  "date": "Sep 2026",
-  "text": "Shortlisted in the idea submission phase."
- },
  "GOPWNIT CTF 2026 - GOPWNIT": {
   "award": "68th place",
   "date": "Oct 2026"
  },
- "MyOnne National Bug Bounty 2026 - MyOnne": {
+ "Pinaka CTF - NFSU Chennai": {
+  "award": "Top 10 finalist",
   "date": "Dec 2026",
   "text": "With team Cyber Titans."
- },
- "Multiverse Bug Bounty CTF - Hackosquad": {
-  "award": "7th place",
-  "date": "Nov 2026",
-  "text": "My first bug bounty."
- },
- "Oblivion CTF - IIT Ropar": {
-  "date": "Dec 2026"
- },
- "Zeckathon - IIT Patna": {
-  "date": "Dec 2026",
-  "text": "With team Null Pointers."
  },
  "Trivarna CTF 2.0 - Astitwam": {
   "date": "Aug 2026",
@@ -50,18 +29,39 @@
  "SecLeaf Q4 CTF - SecLeaf": {
   "date": "Oct 2026"
  },
+ "Oblivion CTF - IIT Ropar": {
+  "date": "Dec 2026"
+ },
  "InIt CTF 2026 - Hackers In India": {
   "date": "Nov 2026"
+ },
+ "Zeckathon - IIT Patna": {
+  "date": "Dec 2026",
+  "text": "With team Null Pointers."
  },
  "BDSec CTF 2026 - BDSec": {
   "date": "Jul 2026",
   "text": "An international CTF, with team Cyber Titans."
  },
- "Doomsday CTF - Hackosquad": {
-  "date": "Nov 2026"
+ "SBI Hackathon - Global Fintech Fest": {
+  "award": "Shortlisted",
+  "date": "Sep 2026",
+  "text": "Shortlisted in the idea submission phase."
+ },
+ "Multiverse Bug Bounty CTF - Hackosquad": {
+  "award": "7th place",
+  "date": "Nov 2026",
+  "text": "My first bug bounty."
+ },
+ "MyOnne National Bug Bounty 2026 - MyOnne": {
+  "date": "Dec 2026",
+  "text": "With team Cyber Titans."
  },
  "ASTRAX'26 - Club ATHERA, CIT": {
   "date": "Aug 2026"
+ },
+ "Doomsday CTF - Hackosquad": {
+  "date": "Nov 2026"
  },
  "Frontend Wars 2026 - Frontend Arena": {
   "date": "Aug 2026",

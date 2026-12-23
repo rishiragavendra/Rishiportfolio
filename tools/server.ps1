@@ -62,7 +62,7 @@ while ($listener.IsListening) {
   try {
     $rel = [Uri]::UnescapeDataString(($ctx.Request.RawUrl -split '\?')[0]).TrimStart('/')
     if ($rel -eq '') { $rel = 'index.html' }
-    $res.Headers.Add('Cache-Control', 'no-cache')
+    $res.Headers.Add('Cache-Control', 'no-store')
     if ($rel -match '^(certifications|competitions|gallery)/list\.json$') {
       $json = Get-PictureList $Matches[1]; Save-List $Matches[1] $json
       $bytes = $utf8.GetBytes($json); $res.ContentType = $types['.json']
