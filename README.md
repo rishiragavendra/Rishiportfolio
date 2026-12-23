@@ -19,7 +19,7 @@ Everything is in **js/content.js**. To add a live project, copy one of the first
 Keep the live projects at the top of the list. `cat` is the line under the name and `featured: true` marks a flagship.
 
 ## Skills page
-Each skill in `js/content.js` has a `used` list of project names. Choosing the skill shows those projects with their repo, live site and case study. The six 3D objects are in `js/skills.js`, in the same order as the skills.
+Each skill in `js/content.js` has a `used` list of project names. Choosing the skill shows those projects with their repo, live site and case study. They appear on the ring of screens. A project uses its `shot`, then its `cover` from `assets/covers`; with neither, its name is drawn for you.
 
 ## Motion
 `PACE` in `js/main.js` sets how fast the scenes drift (1 is twice as fast as now).

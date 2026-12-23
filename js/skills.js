@@ -1,32 +1,40 @@
-// A round stage in the server hall with six objects, one per skill. The chosen one turns to the front.
-import {THREE,V,ICE,TAU,ss,damp,rnd,hdr,glow,metal,rbox,box,cyl,lathe,add,grp,inst,rod,shaft,flare,dust} from './kit.js';
-import {SKILLS} from './content.js';
+// A ring of screens turning round a light core in the server hall. Each skill fills the ring with its projects.
+import {THREE,V,ICE,BLUE,TAU,ss,lerp,damp,hdr,glow,metal,rbox,box,cyl,lathe,add,grp,inst,shaft,flare,dust,canvasTex,text,fit,mark,loadTex} from './kit.js';
+import {SKILLS,PROJECTS} from './content.js';
+const MAX=9,R=2.75,W=1.86,H=W*.625,CZ=-1.7,Y=2.2,find=n=>PROJECTS.items.find(p=>p.name===n);
 export default function(scene,hall){
-  const g=grp(scene),n=SKILLS.items.length,R=2.75,CZ=-1.9,Y=1.98,st=metal('#bcc7ce',.36,{rep:1.5,brushed:true}),dk=metal('#4c565e',.42,{rep:1.5}),ice=[];
-  const lit=()=>{const m=glow(ICE,1);ice.push(m);return m};
-  /* ---- the six objects, each about 1.5 across ---- */
-  const OBJ=[
-    // a shield with a keyhole
-    (q,m)=>{const s=(k,h)=>{const a=new THREE.Shape();a.moveTo(0,.86*k);a.bezierCurveTo(.26*k,.7*k,.5*k,.62*k,.7*k,.6*k);a.bezierCurveTo(.72*k,-.02*k,.5*k,-.58*k,0,-.88*k);a.bezierCurveTo(-.5*k,-.58*k,-.72*k,-.02*k,-.7*k,.6*k);a.bezierCurveTo(-.5*k,.62*k,-.26*k,.7*k,0,.86*k);if(h)a.holes.push(new THREE.Path(h));return a},pts=k=>s(k).getPoints(24).reverse(),ex=(a,d,b=.02)=>new THREE.ExtrudeGeometry(a,{depth:d,bevelSize:b,bevelThickness:b,bevelSegments:3,curveSegments:24});
-      add(q,ex(s(1,pts(.84)),.2),st,0,0,-.1);add(q,ex(s(.8),.1),dk,0,0,-.05);add(q,ex(s(.815,pts(.79)),.13,.004),m,0,0,-.065);for(const z of[.075,-.115]){add(q,cyl(.15,.15,.05,40),m,0,.12,z+.02,Math.PI/2);add(q,box(.12,.34,.05),m,0,-.1,z+.02)}},
-    // a database: three drums with light between them
-    (q,m)=>{for(let i=0;i<3;i++){const y=(i-1)*.54;add(q,lathe([[0,-.2],[.6,-.2],[.66,-.16],[.66,.16],[.6,.2],[0,.2]],96),i%2?dk:st,0,y,0);inst(q,box(.035,.1,.02),m,5,(d,j)=>{const a=(j-2)*.13+.25;d.position.set(Math.sin(a)*.665,y,Math.cos(a)*.665);d.rotation.y=a});if(i<2)add(q,cyl(.57,.57,.14,96),m,0,y+.27,0)}add(q,new THREE.TorusGeometry(.5,.012,8,96),m,0,.745,0,Math.PI/2)},
-    // a small neural net: three layers, fully joined
-    (q,m)=>{const P=[3,4,4,2].map((c,l)=>Array.from({length:c},(_,j)=>{const a=j/c*TAU+l*.6,r=l===3?.26:.5;return V((l-1.5)*.5,Math.cos(a)*r,Math.sin(a)*r)}));for(let l=0;l<3;l++)for(const a of P[l])for(const b of P[l+1])rod(q,a,b,.0085,l%2?dk:st,8);P.forEach((L,l)=>L.forEach((p,j)=>{add(q,new THREE.SphereGeometry(.105,32,24),(l+j)%2?st:dk,...p);add(q,new THREE.TorusGeometry(.122,.011,8,40),m,p.x,p.y,p.z,0,Math.PI/2)}))},
-    // blocks, chained
-    (q,m)=>{const C=[[-.62,.42,0],[0,0,0],[.62,-.42,0]];C.forEach(([x,y],i)=>{const c=grp(q,x,y,0),a=.27;c.rotation.set(.3,.5,0);for(const u of[-1,1])for(const v of[-1,1]){add(c,rbox(a*2+.07,.07,.07,.014),st,0,u*a,v*a);add(c,rbox(.07,a*2+.07,.07,.014),st,u*a,0,v*a);add(c,rbox(.07,.07,a*2+.07,.014),st,u*a,v*a,0)}add(c,rbox(.27,.27,.27,.03),i===1?m:dk);if(i!==1)add(c,rbox(.285,.02,.285,.008),m)});for(const i of[0,1])for(const z of[-.07,.07])rod(q,V(C[i][0]+.2,C[i][1]-.14,z),V(C[i+1][0]-.2,C[i+1][1]+.14,z),.022,m)},
-    // code braces around the slashes of the logo
-    (q,m)=>{for(const s of[-1,1]){const p=[[.34,.78],[.5,.76],[.57,.62],[.57,.26],[.63,.1],[.82,0],[.63,-.1],[.57,-.26],[.57,-.62],[.5,-.76],[.34,-.78]].map(([x,y])=>V(s*x,y,0)),c=new THREE.CatmullRomCurve3(p,false,'catmullrom',.35);add(q,new THREE.TubeGeometry(c,120,.075,20),st);for(const e of[p[0],p[10]])add(q,new THREE.SphereGeometry(.075,20,16),st,...e)}for(let i=0;i<3;i++){const b=add(q,rbox(.075,.62,.12,.012),i===1?dk:m,(i-1)*.19,0,0);b.rotation.z=-.36}},
-    // a puzzle cube with one piece sliding home
-    (q,m)=>{for(let x=-1;x<2;x++)for(let y=-1;y<2;y++)for(let z=-1;z<2;z++){if(!x&&!y&&!z)continue;const k=x===1&&y===1&&z===1,on=k||(x+y*2+z*3+9)%7===0,o=add(q,rbox(.36,.36,.36,.035),on?m:(x+y+z)%2?st:dk,x*.385,y*.385,z*.385);if(k)q.userData.key=o}}];
-  // the stage
-  const base=grp(g,0,0,CZ);add(base,lathe([[0,0],[4,0],[4,.12],[3.9,.19],[3.3,.2],[3.25,.3],[2.2,.31],[2.15,.25],[0,.25]],160),metal('#1a1e24',.36,{rep:3,brushed:true}));for(const[r,y,i]of[[3.95,.16,.9],[2.74,.312,.5]])add(base,new THREE.TorusGeometry(r,.011,8,200),glow(ICE,i),0,y,0,Math.PI/2);
-  const car=grp(base),picks=[],pod=SKILLS.items.map((it,i)=>{const a=i/n*TAU,arm=grp(car);arm.rotation.y=a;const p=grp(arm,0,0,R),m=lit(),rm=lit();add(p,lathe([[0,.25],[.62,.25],[.62,.42],[.56,.48],[.4,.5],[0,.5]],80),dk);add(p,new THREE.TorusGeometry(.5,.012,8,100),rm,0,.497,0,Math.PI/2);const q=grp(p,0,Y,0);OBJ[i%OBJ.length](q,m);const sh=shaft(p,.5,.42,1.9,ICE,.12,0,1.42,0);const pk=add(p,box(1.5,2.5,1.5),new THREE.MeshBasicMaterial({visible:false}),0,1.5,0);picks.push([pk,i]);return{p,q,m,rm,sh,a,key:q.userData.key,sp:i*1.1}});
-  flare(g,'#2b6f7a',.32,8,0,2.6,-6);const du=dust(g,170,[-5,5,.2,4.6,-6,3],.013);let rot=0,o=0;
-  return{name:'skills',port:[1.62,3.5],root:g,floor:true,grid:1,fog:['#02070b',.05],picks,tags:false,anchor:i=>pod[i].q.getWorldPosition(V()),
-    pose:{enter:[V(-2.2,3.6,9.6),V(0,1.9,-1)],view:[V(0,2.45,6.6),V(0,1.62,0)],exit:[V(0,2.2,4.2),V(0,2,-2)]},fov:35,shift:[0,.03],focus:()=>[V(0,2.45,6.6),V(0,1.62,0)],
-    lights:{key:[[-3.6,6.4,5.6],[0,1.6,.4],'#f0f5f8',430,.55],rim:[[3.8,5,-4.4],[0,1.8,0],'#a4e6e6',190,.7],p:[[[0,.7,1.9],ICE,2.2,4],[[-3.4,2.4,3.4],'#c4d6e2',9,8],[[3.6,2.4,2.6],'#8fb0d8',9,8]]},
-    enter(x){o=x.calm?1:0;hall.g.visible=true;hall.level(.55)},leave(){hall.g.visible=false},click:id=>id,
-    tick(t,dt,x){hall.tick(t);du.tick(t);o=Math.min(1,o+dt/1.8);const s=Math.max(0,x.sel),T=-pod[s].a;rot=damp(rot,T+Math.round((rot-T)/TAU)*TAU,2.6,dt);car.rotation.y=rot+(1-ss(0,1,o))*-.7;
-      pod.forEach((d,i)=>{const on=i===s,h=x.hit&&x.hit.id===i&&!on,k=d.k=damp(d.k??0,on?1:h?.55:.16,3.6,dt);d.sp+=dt*(x.calm?0:.16+k*.12);d.q.rotation.y=on?damp(d.q.rotation.y,Math.sin(d.sp)*.42+x.px*.35,3,dt):damp(d.q.rotation.y,Math.sin(d.sp)*.6,2,dt);d.q.position.y=Y-.32+k*.32+(x.calm?0:Math.sin(t*.9+i)*.03);d.q.scale.setScalar(.66+k*.36);d.m.color.copy(hdr(ICE,.12+k*1.25));d.rm.color.copy(hdr(ICE,.15+k*1.1));d.sh.material.uniforms.c.value.copy(hdr(ICE,k*k*.16));if(d.key){const e=.385+(x.calm?0:.2*Math.pow(.5+.5*Math.sin(t*1.2),3));d.key.position.set(e,e,e)}})}};
+  const g=grp(scene),st=metal('#6d7883',.3,{rep:2,brushed:true}),dk=metal('#1a1e24',.38,{rep:2}),base=metal('#1a1e24',.36,{rep:3,brushed:true}),frame=metal('#1b1f26',.34,{brushed:true});
+  // the platform
+  const pf=grp(g,0,0,CZ);pf.scale.setScalar(1.1);add(pf,lathe([[0,0],[3.1,0],[3.1,.1],[3,.16],[2.6,.17],[2.56,.25],[1.9,.27],[1.86,.21],[0,.21]],160),base);const pl=[[3.05,.135,.9],[2.22,.268,1.3]].map(([r,y,i])=>{const m=glow(ICE,i);add(pf,new THREE.TorusGeometry(r,.011,8,180),m,0,y,0,Math.PI/2);return[m,i]});inst(pf,rbox(.09,.05,.22,.01),st,48,(d,i)=>{const a=i/48*TAU;d.position.set(Math.cos(a)*2.78,.185,Math.sin(a)*2.78);d.rotation.y=-a+Math.PI/2});
+  // the core and the two rails the screens hang between
+  const core=grp(g,0,0,CZ);add(core,cyl(.2,.26,3.9,48),dk,0,2.1,0);const hoops=Array.from({length:9},(_,i)=>{const m=glow(i%2?'#cfefff':ICE,1.8);add(core,new THREE.TorusGeometry(.27,.012,8,64),m,0,.6+i*.38,0,Math.PI/2);return m});shaft(core,1.2,1.7,4.4,ICE,.04,0,2.3,0);
+  const rig=grp(g,0,0,CZ),ring=grp(rig);for(const y of[Y-1.04,Y+1.04]){add(rig,new THREE.TorusGeometry(R,.03,10,160),st,0,y,0,Math.PI/2);add(rig,new THREE.TorusGeometry(R+.05,.008,6,160),glow(ICE,1.3),0,y,0,Math.PI/2)}
+  // pictures: a screenshot, a cover, or the name drawn on teal when a project has neither
+  const blank=canvasTex(4,4,x=>{x.fillStyle='#04100f';x.fillRect(0,0,4,4)}),T={},pic=n=>{if(T[n])return T[n];const p=find(n),t=T[n]={t:blank},u=p&&(p.shot||p.cover);const draw=()=>{t.t=canvasTex(1024,640,(x,w,h)=>{const q=x.createLinearGradient(0,0,w,h);q.addColorStop(0,'#1f5e5a');q.addColorStop(1,'#0d2a2e');x.fillStyle=q;x.fillRect(0,0,w,h);mark(x,64,64,60,'#7ff5dc');text(x,n,64,h/2+50,fit(x,n,w-128,130),'#fff')})};if(u)loadTex(u,1280).then(([a])=>{t.t=a}).catch(draw);else draw();return t};SKILLS.items.forEach(s=>s.used.forEach(pic));
+  const picks=[],scr=Array.from({length:MAX},(_,i)=>{const arm=grp(ring),q=grp(arm,0,Y,R),s=grp(q);add(s,rbox(W+.09,H+.09,.07,.018,3),frame,0,0,-.04);const m=new THREE.MeshBasicMaterial({map:blank}),em=glow(ICE,1);add(s,new THREE.PlaneGeometry(W,H),m,0,0,.001);for(const e of[-1,1]){add(s,box(.011,H+.09,.026),em,e*(W/2+.046),0,-.016);add(s,box(W+.1,.011,.026),em,0,e*(H/2+.046),-.016)}const pk=add(s,box(W,H,.12),new THREE.MeshBasicMaterial({visible:false}));picks.push([pk,i]);return{arm,q,s,m,em,f:0,b:.3}});
+  flare(g,'#2b6f7a',.3,8,0,2.6,-6);const du=dust(g,110,[-5,5,.2,4.6,-6,.2],.013);
+  // used: this skill's projects. n: how many. M: how many screens, repeating projects so the ring is never half empty
+  let used=[],n=1,M=6,front=0,rot=0,to=0,tt=9,sw=9,next=null,held=false,calm=false;
+  const slots=()=>{M=n>=6?Math.min(n,MAX):n*Math.max(1,Math.floor(MAX/n));scr.forEach((s,i)=>{s.arm.visible=i<M;s.arm.rotation.y=i/M*TAU})},load=i=>{used=SKILLS.items[i].used.filter(find);n=Math.max(1,used.length);slots()};load(0);
+  const face=k=>{front=((k%M)+M)%M;const a=-front/M*TAU;to=a+Math.round((rot-a)/TAU)*TAU},near=()=>((Math.round(-rot/TAU*M)%M)+M)%M;
+  const api={name:'skills',port:[1.5,4],root:g,floor:true,grid:1,fog:['#02070b',.046],picks,drag:true,tags:false,uiAt:.7,outTime:.8,glide:.3,anchor:()=>V(),
+    pose:{enter:[V(-2.8,4.6,10.5),V(0,1.6,-1)],view:[V(-.3,3,7.5),V(0,2,-.3)],exit:[V(0,2.4,3.4),V(0,2.2,-3)]},fov:37,shift:[.16,0],focus:()=>[V(-.3,3,7.5),V(0,2,-.3)],
+    lights:{key:[[-3,5.4,5],[0,1.4,-.6],'#dcefff',170,.7],rim:[[3.4,4.6,-5],[0,1,-.6],'#a4efe6',110,.7],p:[[[0,.7,1.6],ICE,3,4],[[-3,1.2,1.4],BLUE,12,8],[[3,1,1.4],BLUE,10,8]]},
+    onturn:null,
+    // show another skill: the screens switch off, the ring spins, the new projects switch on
+    show(i,quick){if(quick||calm){load(i);rot=0;face(0);sw=9;return}next=i;sw=0;to=rot-TAU*.3},
+    // bring project j to the front, whichever way round is shorter
+    turn(j){let best=0,d=9;for(let k=j;k<M;k+=n){const a=-k/M*TAU,e=Math.abs(a+Math.round((rot-a)/TAU)*TAU-rot);if(e<d){d=e;best=k}}face(best)},
+    enter(x){calm=x.calm;hall.g.visible=true;hall.level(.8);load(Math.max(0,x.sel));front=0;to=0;rot=calm?0:2.6;tt=calm?9:0;sw=9},leave(){hall.g.visible=false},
+    click(i){return i===front?{open:used[i%n]}:{turn:i%n}},
+    tick(t,dt,x){hall.tick(t);du.tick(t);tt+=dt;sw+=dt;
+      if(next!==null&&sw>.52){load(next);next=null;rot=1.5;face(0)}
+      if(x.drag&&next===null){rot+=x.dx*.0052;to=rot;held=true;front=near()}else if(held){held=false;const k=near();face(k);api.onturn?.(k%n)}
+      rot=damp(rot,to,tt<2.4?2:3,dt);ring.rotation.y=rot;
+      // the rig comes down from the ceiling when you arrive and lifts as you leave
+      const e=1-Math.pow(1-ss(0,1.5,tt),2),o=ss(0,1,x.out);rig.position.y=(1-e)*2.6+o*1.1;pl.forEach(([m,i],k)=>m.color.copy(hdr(ICE,i*ss(.1+k*.25,.7+k*.25,tt))));hoops.forEach((m,i)=>m.color.copy(hdr(i%2?'#cfefff':ICE,(calm?1.5:1.1+.8*Math.max(0,Math.sin(t*2.2-i*.7)))*ss(i*.06,.4+i*.06,tt))));
+      for(let i=0;i<M;i++){const s=scr[i],on=i===front,h=x.hit&&x.hit.id===i&&!on,a=((i-front)%M+M)%M,ord=Math.min(a,M-a),p=ss(.75+ord*.13,1.05+ord*.13,tt)*(next!==null?1-ss(ord*.04,.26+ord*.04,sw):sw<3?ss(.58+ord*.08,.86+ord*.08,sw):1)*(1-ss(.0,.6,x.out));
+        s.f=damp(s.f,on?1:0,4,dt);s.b=damp(s.b,on?.86:h?.74:.5,5,dt);s.q.position.z=R+s.f*.42+(h?.06:0);const z=(M>8?.93:M<7?1.08:1)*(1-s.f)+s.f*1.24;s.s.scale.set(z,z*Math.max(.012,p),1);s.s.rotation.set(on?-x.py*.04:0,on?x.px*.07:0,0);
+        const tx=(T[used[i%n]]||{t:blank}).t;if(s.m.map!==tx)s.m.map=tx;s.m.color.setScalar(s.b*p+(p>.02&&p<.9?.25*(1-p):0));s.em.color.copy(hdr(ICE,.12+(.45+s.f*1.6+(h?.6:0))*p))}}};
+  return api;
 }
