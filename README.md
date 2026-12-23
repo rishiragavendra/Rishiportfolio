@@ -11,6 +11,10 @@ Double-click **run.bat**. Your browser opens by itself. Nothing needs to be inst
 
 New certificates appear first. For a date, a line of text or a "Verify" link, add the file name to `certifications/details.json`. `id` adds a certificate ID. This is optional. Photos can have a line of text the same way in `gallery/details.json`.
 
+**Competitions** work the same way, from the **competitions** folder. In `competitions/details.json`, `award` is the result, such as "2nd place". The order in that file is the order on the site.
+
+To hide a certificate for now, move its picture to `hidden/certifications`. Move it back to show it again.
+
 ## Add photos
 Same thing with the **gallery** folder. The file name becomes the title.
 
@@ -19,7 +23,7 @@ Everything is in **js/content.js**. To add a live project, copy one of the first
 Keep the live projects at the top of the list. `cat` is the line under the name and `featured: true` marks a flagship.
 
 ## Skills page
-Each skill in `js/content.js` has a `used` list of project names. Choosing the skill shows those projects with their repo, live site and case study. They appear on the ring of screens. A project uses its `shot`, then its `cover` from `assets/covers`; with neither, its name is drawn for you.
+Each skill in `js/content.js` has a `used` list of project names. Choosing the skill shows those projects with their repo, live site and case study. They appear on the ring of screens. A project uses its `shot`, then its `cover` from `assets/covers`; with neither, its name is drawn for you. Scroll with the pointer over the ring to turn it.
 
 ## Motion
 `PACE` in `js/main.js` sets how fast the scenes drift (1 is twice as fast as now).

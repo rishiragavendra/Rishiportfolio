@@ -19,7 +19,7 @@ function Get-PictureList([string]$folder) {
   $files = @($files | Sort-Object @{Expression = { [array]::IndexOf($order, $_.BaseName) }}, Name)
   $rows = foreach ($f in $files) {
     $row = [ordered]@{ file = $f.Name; name = $f.BaseName }
-    if ($folder -eq 'certifications') {
+    if ($folder -ne 'gallery') {
       $cut = $f.BaseName.LastIndexOf(' - ')
       if ($cut -gt 0) { $row.name = $f.BaseName.Substring(0, $cut); $row.issuer = $f.BaseName.Substring($cut + 3) }
     }
@@ -50,11 +50,11 @@ foreach ($p in $Port..($Port + 20)) {
   try { $try.Start(); $listener = $try; $Port = $p; break } catch { $try.Close() }
 }
 if (-not $listener) { Write-Host "  No free port was found between $Port and $($Port + 20)." -ForegroundColor Red; exit 1 }
-foreach ($f in 'certifications','gallery') { Save-List $f (Get-PictureList $f) }
+foreach ($f in 'certifications','competitions','gallery') { Save-List $f (Get-PictureList $f) }
 $url = "http://localhost:$Port/"
 Write-Host "  Your portfolio is running at $url" -ForegroundColor Cyan
 Write-Host "  Keep this window open. Close it to stop the site."
-Write-Host "  Add pictures to the certifications or gallery folder and the page updates itself."
+Write-Host "  Add pictures to the certifications, competitions or gallery folder and the page updates itself."
 if (-not $NoBrowser) { Start-Process $url }
 
 while ($listener.IsListening) {
@@ -63,7 +63,7 @@ while ($listener.IsListening) {
     $rel = [Uri]::UnescapeDataString(($ctx.Request.RawUrl -split '\?')[0]).TrimStart('/')
     if ($rel -eq '') { $rel = 'index.html' }
     $res.Headers.Add('Cache-Control', 'no-cache')
-    if ($rel -match '^(certifications|gallery)/list\.json$') {
+    if ($rel -match '^(certifications|competitions|gallery)/list\.json$') {
       $json = Get-PictureList $Matches[1]; Save-List $Matches[1] $json
       $bytes = $utf8.GetBytes($json); $res.ContentType = $types['.json']
     } else {

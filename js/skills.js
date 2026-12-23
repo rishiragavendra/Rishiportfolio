@@ -11,13 +11,15 @@ export default function(scene,hall){
   const rig=grp(g,0,0,CZ),ring=grp(rig);for(const y of[Y-1.04,Y+1.04]){add(rig,new THREE.TorusGeometry(R,.03,10,160),st,0,y,0,Math.PI/2);add(rig,new THREE.TorusGeometry(R+.05,.008,6,160),glow(ICE,1.3),0,y,0,Math.PI/2)}
   // pictures: a screenshot, a cover, or the name drawn on teal when a project has neither
   const blank=canvasTex(4,4,x=>{x.fillStyle='#04100f';x.fillRect(0,0,4,4)}),T={},pic=n=>{if(T[n])return T[n];const p=find(n),t=T[n]={t:blank},u=p&&(p.shot||p.cover);const draw=()=>{t.t=canvasTex(1024,640,(x,w,h)=>{const q=x.createLinearGradient(0,0,w,h);q.addColorStop(0,'#1f5e5a');q.addColorStop(1,'#0d2a2e');x.fillStyle=q;x.fillRect(0,0,w,h);mark(x,64,64,60,'#7ff5dc');text(x,n,64,h/2+50,fit(x,n,w-128,130),'#fff')})};if(u)loadTex(u,1280).then(([a])=>{t.t=a}).catch(draw);else draw();return t};SKILLS.items.forEach(s=>s.used.forEach(pic));
+  // the wheel turns the ring while the pointer is over it
+  const zone=[add(g,cyl(R+.55,R+.55,2.9,32),new THREE.MeshBasicMaterial({visible:false}),0,Y,CZ)];
   const picks=[],scr=Array.from({length:MAX},(_,i)=>{const arm=grp(ring),q=grp(arm,0,Y,R),s=grp(q);add(s,rbox(W+.09,H+.09,.07,.018,3),frame,0,0,-.04);const m=new THREE.MeshBasicMaterial({map:blank}),em=glow(ICE,1);add(s,new THREE.PlaneGeometry(W,H),m,0,0,.001);for(const e of[-1,1]){add(s,box(.011,H+.09,.026),em,e*(W/2+.046),0,-.016);add(s,box(W+.1,.011,.026),em,0,e*(H/2+.046),-.016)}const pk=add(s,box(W,H,.12),new THREE.MeshBasicMaterial({visible:false}));picks.push([pk,i]);return{arm,q,s,m,em,f:0,b:.3}});
   flare(g,'#2b6f7a',.3,8,0,2.6,-6);const du=dust(g,110,[-5,5,.2,4.6,-6,.2],.013);
   // used: this skill's projects. n: how many. M: how many screens, repeating projects so the ring is never half empty
-  let used=[],n=1,M=6,front=0,rot=0,to=0,tt=9,sw=9,next=null,held=false,calm=false;
+  let used=[],n=1,M=6,front=0,rot=0,to=0,tt=9,sw=9,next=null,held=false,calm=false,wh=0;
   const slots=()=>{M=n>=6?Math.min(n,MAX):n*Math.max(1,Math.floor(MAX/n));scr.forEach((s,i)=>{s.arm.visible=i<M;s.arm.rotation.y=i/M*TAU})},load=i=>{used=SKILLS.items[i].used.filter(find);n=Math.max(1,used.length);slots()};load(0);
-  const face=k=>{front=((k%M)+M)%M;const a=-front/M*TAU;to=a+Math.round((rot-a)/TAU)*TAU},near=()=>((Math.round(-rot/TAU*M)%M)+M)%M;
-  const api={name:'skills',port:[1.5,4],root:g,floor:true,grid:1,fog:['#02070b',.046],picks,drag:true,tags:false,uiAt:.7,outTime:.8,glide:.3,anchor:()=>V(),
+  const face=k=>{front=((k%M)+M)%M;const a=-front/M*TAU;to=a+Math.round((rot-a)/TAU)*TAU},near=(r=rot)=>((Math.round(-r/TAU*M)%M)+M)%M;
+  const api={name:'skills',port:[1.5,4],root:g,floor:true,grid:1,fog:['#02070b',.046],picks,zone,drag:true,tags:false,uiAt:.7,outTime:.8,glide:.3,anchor:()=>V(),
     pose:{enter:[V(-2.8,4.6,10.5),V(0,1.6,-1)],view:[V(-.3,3,7.5),V(0,2,-.3)],exit:[V(0,2.4,3.4),V(0,2.2,-3)]},fov:37,shift:[.16,0],focus:()=>[V(-.3,3,7.5),V(0,2,-.3)],
     lights:{key:[[-3,5.4,5],[0,1.4,-.6],'#dcefff',170,.7],rim:[[3.4,4.6,-5],[0,1,-.6],'#a4efe6',110,.7],p:[[[0,.7,1.6],ICE,3,4],[[-3,1.2,1.4],BLUE,12,8],[[3,1,1.4],BLUE,10,8]]},
     onturn:null,
@@ -25,11 +27,14 @@ export default function(scene,hall){
     show(i,quick){if(quick||calm){load(i);rot=0;face(0);sw=9;return}next=i;sw=0;to=rot-TAU*.3},
     // bring project j to the front, whichever way round is shorter
     turn(j){let best=0,d=9;for(let k=j;k<M;k+=n){const a=-k/M*TAU,e=Math.abs(a+Math.round((rot-a)/TAU)*TAU-rot);if(e<d){d=e;best=k}}face(best)},
-    enter(x){calm=x.calm;hall.g.visible=true;hall.level(.8);load(Math.max(0,x.sel));front=0;to=0;rot=calm?0:2.6;tt=calm?9:0;sw=9},leave(){hall.g.visible=false},
+    // d is wheel travel: 100 is one notch, which is one screen
+    spin(d){if(next!==null)return;to-=d/100*TAU/M;wh=.2;const k=near(to);if(k!==front){front=k;api.onturn?.(k%n)}},
+    enter(x){wh=0;calm=x.calm;hall.g.visible=true;hall.level(.8);load(Math.max(0,x.sel));front=0;to=0;rot=calm?0:2.6;tt=calm?9:0;sw=9},leave(){hall.g.visible=false},
     click(i){return i===front?{open:used[i%n]}:{turn:i%n}},
     tick(t,dt,x){hall.tick(t);du.tick(t);tt+=dt;sw+=dt;
       if(next!==null&&sw>.52){load(next);next=null;rot=1.5;face(0)}
       if(x.drag&&next===null){rot+=x.dx*.0052;to=rot;held=true;front=near()}else if(held){held=false;const k=near();face(k);api.onturn?.(k%n)}
+      if(wh>0&&!x.drag&&(wh-=dt)<=0&&next===null)face(near(to));
       rot=damp(rot,to,tt<2.4?2:3,dt);ring.rotation.y=rot;
       // the rig comes down from the ceiling when you arrive and lifts as you leave
       const e=1-Math.pow(1-ss(0,1.5,tt),2),o=ss(0,1,x.out);rig.position.y=(1-e)*2.6+o*1.1;pl.forEach(([m,i],k)=>m.color.copy(hdr(ICE,i*ss(.1+k*.25,.7+k*.25,tt))));hoops.forEach((m,i)=>m.color.copy(hdr(i%2?'#cfefff':ICE,(calm?1.5:1.1+.8*Math.max(0,Math.sin(t*2.2-i*.7)))*ss(i*.06,.4+i*.06,tt))));

@@ -35,7 +35,7 @@
       ]
     },
     {
-      "source": "/(assets|certifications|gallery)/(.*)\\.(png|jpg|jpeg|webp|gif|svg)",
+      "source": "/(assets|certifications|competitions|gallery)/(.*)\\.(png|jpg|jpeg|webp|gif|svg)",
       "headers": [
         {
           "key": "Cache-Control",

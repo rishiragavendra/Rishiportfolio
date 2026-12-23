@@ -61,7 +61,7 @@ export const PROJECTS = {
     {name: 'Green Grid Desktop', cover: 'assets/covers/green-grid-desktop.jpg', cat: 'Desktop software, energy', at: [-33.9, 151.2], repo: gh('Javapbl'), text: 'The grid simulator rebuilt as a native Java desktop app, with its own dispatch engine and database.', tags: ['Java', 'Swing', 'SQLite']},
     {name: 'OS Lab', cover: 'assets/covers/os-lab.jpg', cat: 'Operating systems', at: [37.8, -122.4], repo: gh('OS'), text: 'Operating system exercises in C and shell: process creation, system calls, scheduling and Unix commands rebuilt by hand.', tags: ['C', 'Linux']},
   ]};
-export const CERTS = {title: 'Certifications', text: 'Security, networking, development and AI. Drag to turn the ring, or pick one to inspect it.', items: []};
+export const CERTS = {title: 'Certifications', text: 'Courses and exams I have passed, and the competitions I have played.', items: []};
 /* name: list and heading. big: large text on the 3D plate. tag: small text on the plate. */
 export const WINS = {
   title: 'Achievements', text: 'CTFs, bug bounties, hackathons and coding contests.',

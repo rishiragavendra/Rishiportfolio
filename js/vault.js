@@ -1,36 +1,72 @@
-import {THREE,V,ICE,BLUE,TAU,ss,lerp,damp,rnd,hdr,glow,metal,matte,rbox,box,cyl,lathe,slab,add,grp,inst,rod,shaft,flare,dust,canvasTex,text,fit,mark,loadTex} from './kit.js';
+// A robot arm in the server hall. It keeps the certificates in a rack and holds up the one you choose.
+import {THREE,V,ICE,BLUE,TAU,ss,lerp,damp,clamp,hdr,glow,metal,matte,rbox,box,cyl,lathe,add,grp,inst,dust,flare,loadTex,mergeGeometries} from './kit.js';
 import {CERTS} from './content.js';
-export default function(scene){
-  const g=grp(scene),CY=2.35,R=2.3,WZ=-1;const wallM=metal('#15181d',.55,{rep:.35}),st=metal('#3b424c',.3,{rep:2,brushed:true}),st2=metal('#6b7480',.26,{rep:3,brushed:true}),dk=metal('#0d0f13',.5,{rep:2}),brass=metal('#a98348',.3,{rep:2});
-  // wall with the round opening
-  const w=new THREE.Shape();w.moveTo(-9,0);w.lineTo(9,0);w.lineTo(9,7);w.lineTo(-9,7);w.closePath();const h=new THREE.Path();h.absarc(0,CY,R,0,TAU);w.holes.push(h);add(g,new THREE.ExtrudeGeometry(w,{depth:.9,bevelEnabled:false,curveSegments:120}),wallM,0,0,WZ-.9);
-  for(const s of[-1,1])for(let j=0;j<3;j++)for(let i=0;i<3;i++){if(i===0&&j<2)continue;add(g,rbox(1.9,1.9,.1,.03),wallM,s*(1.6+i*2+.9),1.05+j*2.02,WZ+.03);}
-  const fr=lathe([[R-.02,-.9],[R-.02,.02],[R+.06,.1],[R+.42,.1],[R+.5,.02],[R+.5,-.05]],160);add(g,fr,st,0,CY,WZ,Math.PI/2);add(g,new THREE.TorusGeometry(R+.24,.014,8,200),glow(ICE,1.6),0,CY,WZ+.112);inst(g,cyl(.055,.055,.06,6),st2,32,(d,i)=>{const a=(i+.5)/32*TAU;d.position.set(Math.cos(a)*(R+.36),CY+Math.sin(a)*(R+.36),WZ+.12);d.rotation.x=Math.PI/2});for(const z of[-.25,-.55])add(g,new THREE.TorusGeometry(R-.03,.03,8,160),dk,0,CY,WZ+z);
-  // the door
-  const hinge=grp(g,-R-.55,CY,WZ+.35),D=grp(hinge,R+.55,0,0);add(D,lathe([[0,-.34],[1.95,-.34],[1.98,-.3],[1.98,-.06],[2.12,-.02],[2.2,0],[2.2,.16],[2.14,.22],[1.72,.22],[1.68,.16],[1.24,.16],[1.2,.24],[.72,.24],[.68,.3],[0,.3]],160),st,0,0,0,Math.PI/2);
-  add(D,new THREE.TorusGeometry(1.46,.012,8,160),glow(ICE,1.2),0,0,.172);const bolts=grp(D),bn=20;for(let i=0;i<bn;i++){const a=i/bn*TAU,b=grp(bolts);b.rotation.z=a;add(b,cyl(.085,.085,.5,28),st2,1.9,0,-.17,0,0,Math.PI/2);add(b,cyl(.06,.085,.04,28),brass,2.17,0,-.17,0,0,-Math.PI/2)}
-  inst(D,cyl(.05,.05,.05,6),brass,20,(d,i)=>{const a=(i+.5)/20*TAU;d.position.set(Math.cos(a)*1.94,Math.sin(a)*1.94,.235);d.rotation.x=Math.PI/2});
-  // back of the door: the gears you see once it is open
-  const gears=grp(D,0,0,-.38);add(gears,new THREE.TorusGeometry(1.3,.05,12,120),brass);for(let i=0;i<10;i++){const a=i/10*TAU;rod(gears,V(Math.cos(a)*.35,Math.sin(a)*.35,0),V(Math.cos(a)*1.85,Math.sin(a)*1.85,0),.04,st2);add(gears,cyl(.15,.15,.12,32),brass,Math.cos(a)*1.3,Math.sin(a)*1.3,-.02,Math.PI/2)}add(gears,cyl(.4,.4,.18,64),st2,0,0,0,Math.PI/2);
-  const wheel=grp(D,0,0,.52);add(wheel,new THREE.TorusGeometry(.62,.045,16,120),st2);for(let i=0;i<5;i++){const a=i/5*TAU;rod(wheel,V(0,0,0),V(Math.cos(a)*.62,Math.sin(a)*.62,0),.034,st2);rod(wheel,V(Math.cos(a)*.6,Math.sin(a)*.6,0),V(Math.cos(a)*.82,Math.sin(a)*.82,0),.03,dk)}add(wheel,cyl(.15,.19,.3,48),brass,0,0,-.05,Math.PI/2);
-  for(const s of[-1,1]){add(g,cyl(.2,.2,.75,40),st,-R-.55,CY+s*.95,WZ+.3);add(D,rbox(.95,.4,.16,.04),st2,-1.95,s*.95,.1);add(g,cyl(.1,.1,.84,32),brass,-R-.55,CY+s*.95,WZ+.3)}
-  // inside: walls of deposit boxes
-  const room=grp(g,0,0,WZ-.9);add(room,box(8.6,.2,8.6),dk,0,5.5,-4.3);const dm=metal('#1e232a',.38,{brushed:true}),cols=13,rws=14;const nBack=cols*rws;inst(room,rbox(.6,.33,.12,.015),dm,nBack,(d,i)=>d.position.set(-3.9+(i%cols)*.65,.35+((i/cols)|0)*.37,-7.35+rnd(-.012,.012)));inst(room,cyl(.03,.03,.03,16),brass,nBack,(d,i)=>{d.position.set(-3.9+(i%cols)*.65+.2,.35+((i/cols)|0)*.37,-7.28);d.rotation.x=Math.PI/2});
-  const sc=10,ns=sc*rws*2;inst(room,rbox(.12,.33,.64,.015),dm,ns,(d,i)=>{const s=i%2?1:-1,k=i>>1;d.position.set(s*(4.2+rnd(-.01,.01)),.35+((k/sc)|0)*.37,-.5-(k%sc)*.69)});inst(room,cyl(.03,.03,.03,16),brass,ns,(d,i)=>{const s=i%2?1:-1,k=i>>1;d.position.set(s*4.13,.35+((k/sc)|0)*.37,-.5-(k%sc)*.69+.2);d.rotation.z=Math.PI/2});add(room,box(9,6,.1),matte('#040507'),0,2.8,-7.5);for(const s of[-1,1])add(room,box(.1,6,8.6),matte('#040507'),s*4.32,2.8,-4.3);
-  for(let i=0;i<3;i++)add(room,box(5.4,.03,.05),glow('#cfefff',2.4),0,5.36,-1.6-i*1.7);
-  // the archive ring: every picture in the certifications folder gets a slab
-  const n=CERTS.items.length,tiers=n<=7?1:n<=28?2:n<=42?3:4,per=Math.max(7,Math.ceil(n/tiers)),k0=tiers<=2?1:2.3/tiers,RR=Math.min(3.35,Math.max(2.5,per*1.62*k0/TAU)),RZ=WZ-.9-3.45,W=1.44*k0,H=1.06*k0,MY=2.0,ring=grp(g,0,0,RZ),picks=[];
-  for(let j=0;j<=tiers;j++){const y=MY+(j-tiers/2)*1.26*k0;add(ring,new THREE.TorusGeometry(RR-.12,.03,10,160),st,0,y,0,Math.PI/2);add(ring,new THREE.TorusGeometry(RR-.07,.007,6,160),glow(ICE,1.3),0,y+.03,0,Math.PI/2)}for(let i=0;i<per;i++){const a=(i+.5)/per*TAU;add(ring,cyl(.022,.022,1.26*k0*tiers,12),st2,Math.sin(a)*(RR-.12),MY,Math.cos(a)*(RR-.12))}const ax=grp(g,0,0,RZ);add(ax,cyl(.34,.42,6,64),dk,0,2.6,0);for(let i=0;i<9;i++)add(ax,new THREE.TorusGeometry(.4,.012,8,80),glow(i%2?'#cfefff':ICE,1.4),0,.6+i*.5,0,Math.PI/2);add(ax,lathe([[0,0],[2.2,0],[2.2,.08],[1.7,.16],[1.6,.3],[.6,.34],[0,.34]]),metal('#1a1e24',.36,{rep:3,brushed:true}));
-  const back=canvasTex(512,380,(x,w,h)=>{x.clearRect(0,0,w,h);mark(x,w/2-52,h/2-44,88,'#7ff5dc')});
-  const slabs=CERTS.items.map((c,i)=>{const q=grp(ring),a=(i%per)/per*TAU,y=MY+((tiers-1)/2-((i/per)|0))*1.26*k0;q.userData={a,y,r:RR};const fr=grp(q);add(fr,rbox(W,H,.055,.014,3),new THREE.MeshPhysicalMaterial({color:'#050709',metalness:.15,roughness:.14,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:1.4}));const m=new THREE.MeshBasicMaterial({color:'#0a1518'}),p=add(fr,new THREE.PlaneGeometry(1,1),m,0,0,.0285);p.scale.set(W*.94,H*.92,1);add(fr,new THREE.PlaneGeometry(W*.6,H*.6),new THREE.MeshBasicMaterial({map:back,transparent:true,opacity:.35}),0,0,-.029,0,Math.PI);const em=glow(ICE,1);for(const s of[-1,1]){add(fr,box(.006,H-.02,.06),em,s*W/2,0,0);add(fr,box(W-.02,.006,.06),em,0,s*H/2,0)}loadTex(c.src,900).then(([t,r])=>{m.map=t;m.needsUpdate=true;const w=Math.min(W*.95,H*.93*r);p.scale.set(w,w/r,1)}).catch(()=>{});const pk=add(fr,box(W,H,.12),new THREE.MeshBasicMaterial({visible:false}));picks.push([pk,i]);return{q,m,em}});
-  add(g,rbox(1.9,.02,9,.005),metal('#22272e',.4,{rep:2}),0,.012,2.6);for(const s of[-1,1])add(g,box(.02,.02,9),glow(ICE,.9),s*.98,.02,2.6);const du=dust(g,260,[-4,4,.2,4.5,-6,5]);shaft(g,.5,1.9,4.6,'#a9e4ff',.05,0,2.9,-4);
-  let o=0,rot=0,vr=0;const wp=V();
-  return{name:'certifications',root:g,floor:true,fog:['#020508',.045],grid:1,picks,tags:false,drag:true,port:[1.12,22],
-    pose:{enter:[V(1.2,1.9,8.6),V(0,2.2,-1)],view:[V(-.15,2.12,2.6),V(0,1.98,-3.5)],exit:[V(0,2,-1.7),V(0,2,-9)]},fov:42,shift:[.15,0],
-    lights:{key:[[3.6,6,6.5],[-.3,2.1,-1],'#e0efff',520,.62],rim:[[0,5.1,-1.9],[0,1.2,-4.6],'#dff4ff',150,.95],p:[[[0,1,-3],'#54e9d2',7,7],[[-5,2,3.5],BLUE,22,10],[[2.9,1,-2.2],'#3b78ff',7,6]]},
-    anchor:i=>slabs[i].q.localToWorld(wp.set(0,H/2,0)),focus:()=>[V(-.1,2.08,1.75),V(0,2.0,-3)],
-    enter(x){o=x.calm?1:.8},leave(){},click:id=>id,
-    tick(t,dt,x){du.tick(t);o=Math.min(1,o+dt/3.1);const un=ss(0,.36,o),op=ss(.3,1,o);wheel.rotation.z=-un*4.4;gears.rotation.z=un*.5;bolts.children.forEach(b=>b.children.forEach((c,k)=>c.position.x=(k?2.17:1.9)-un*.24));hinge.rotation.y=-op*1.95;
-      if(x.sel>=0&&slabs[x.sel]){const T=-slabs[x.sel].q.userData.a;rot=damp(rot,T+Math.round((rot-T)/TAU)*TAU,3.6,dt);vr=0}else if(x.drag){rot+=x.dx*.0042;vr=x.dx*.0042/Math.max(dt,.008)}else{vr=damp(vr,x.calm||x.hit?0:.03,1.8,dt);rot+=vr*dt}ring.rotation.y=rot+(1-ss(.35,1,o))*-1.6;ax.rotation.y=-rot*.5;
-      slabs.forEach(({q,m,em},i)=>{const s=i===x.sel,h=x.hit&&x.hit.id===i&&x.sel<0,u=q.userData,k=u.k=damp(u.k??.4,s?1:h?.95:x.sel>=0?.13:.6,6,dt);u.r=damp(u.r,s?RR+1.12:h?RR+.14:RR,4,dt);q.position.set(Math.sin(u.a)*u.r,damp(q.position.y||u.y,s?2.03:u.y,4,dt),Math.cos(u.a)*u.r);q.rotation.y=u.a+(s?x.px*.3:0);q.scale.setScalar(damp(q.scale.x,s?1.32/k0:1,4,dt));const on=ss(.4,.75,o);if(m.map)m.color.setScalar((.1+k*.62)*on);em.color.copy(hdr(ICE,(.18+k*1.1)*on))})}};
+const GOLD='#ffb84d',HR=1.24,HD=2.25,ASP=1.44,X=V(1,0,0),Y=V(0,1,0),ONE=V(1,1,1);
+// seconds: put one back, travel along the rack, lift the next
+const PUT=.44,MOVE=.16,LIFT=.54;
+export default function(scene,hall){
+  const g=grp(scene),dk=metal('#1a1e24',.38,{rep:2}),base=metal('#1a1e24',.36,{rep:3,brushed:true}),st=metal('#6d7883',.3,{rep:2,brushed:true}),arm=metal('#a9b4bd',.34,{brushed:true}),frame=metal('#1b1f26',.34,{brushed:true}),mat=new THREE.MeshBasicMaterial({color:'#04090b'}),cable=matte('#0b0d11',.5),hide=new THREE.MeshBasicMaterial({visible:false});
+  // everything that glows in the colour of the open group: teal for courses, gold for competitions
+  const acc=new THREE.Color(ICE),TEAL=new THREE.Color(ICE),AMB=new THREE.Color(GOLD),lit=[],shine=i=>{const m=glow(ICE,i);lit.push([m,i]);return m};
+  // platform
+  const pf=grp(g,.75,0,.1);pf.scale.setScalar(.66);add(pf,lathe([[0,0],[3.1,0],[3.1,.1],[3,.16],[2.6,.17],[2.56,.25],[1.9,.27],[1.86,.21],[0,.21]],160),base);for(const[r,y,i]of[[3.05,.135,1],[2.22,.268,1.3]])add(pf,new THREE.TorusGeometry(r,.013,8,180),shine(i),0,y,0,Math.PI/2);inst(pf,rbox(.09,.05,.22,.01),st.clone(),48,(d,i)=>{const a=i/48*TAU;d.position.set(Math.cos(a)*2.78,.185,Math.sin(a)*2.78);d.rotation.y=-a+Math.PI/2});
+  // rack
+  const K=grp(g,3.55,0,-.7);K.rotation.y=-1.02;add(K,rbox(1.95,.55,3.1,.04),dk,0,.27,-.4);for(const e of[-1,1])add(K,box(.02,.02,3.05),shine(2),e*.975,.55,-.4);K.updateWorldMatrix(true,false);const KM=K.matrixWorld.clone(),KQ=K.quaternion.clone();
+  /* ---- certificates. Built one unit tall and scaled: small in the rack, large in the arm ---- */
+  const W=ASP,edge=mergeGeometries([[-1,0],[1,0],[0,-1],[0,1]].map(([a,b])=>box(a?.0065:W,a?1:.0065,.04).translate(a*W/2,b/2,-.022))),plate=rbox(W,1,.04,.012,3),pane=new THREE.PlaneGeometry(1,1),hit=box(W,1.35,.1).translate(0,-.17,0);
+  const gs=[0,1].map(k=>CERTS.items.map((c,i)=>(c.group||0)===k?i:-1).filter(i=>i>=0)),picks=[];
+  const cards=CERTS.items.map((c,i)=>{const gi=c.group||0,L=gs[gi],n=L.indexOf(i),q=grp(g);add(q,plate,frame,0,0,-.024);add(q,pane,mat,0,0,-.0025).scale.set(W*.97,.96,1);const m=new THREE.MeshBasicMaterial({color:'#0a1518'}),p=add(q,pane,m,0,0,.001),em=glow(ICE,1);p.scale.set(W*.95,.94,1);add(q,edge,em);const pk=add(q,hit,hide);picks.push([pk,i]);
+    const o={i,gi,n,q,m,p,em,pk,z:.95-n*Math.min(.29,2.6/Math.max(1,L.length-1)),lean:-.1,rise:0,up:0,b:.4,lo:null,hi:null,pos:V(),rot:new THREE.Quaternion(),s:HR};
+    loadTex(c.src,560).then(([t,r])=>{o.lo=t;o.r=r;if(!m.map){m.map=t;m.needsUpdate=true}const w=Math.min(W*.95,.94*r);p.scale.set(w,w/r,1)}).catch(()=>{});return o});
+  // the one in the arm gets a sharp picture; the last few are kept
+  const sharp=[];const crisp=o=>{if(!o||o.hi||o.busy)return;o.busy=true;loadTex(CERTS.items[o.i].src,1400).then(([t])=>{o.hi=t;o.m.map=t;o.m.needsUpdate=true;sharp.push(o);if(sharp.length>5){const k=sharp.findIndex(z=>z.i!==want&&z.i!==held);const z=sharp.splice(k,1)[0];z.m.map=z.lo;z.hi.dispose();z.hi=null}}).catch(()=>{}).finally(()=>o.busy=false)};
+  /* ---- the arm: ceiling mount, shoulder, elbow, wrist, grip ---- */
+  const J0=V(2.75,4.95,-1.3),J1=V(2.5,3.9,-1),L1=1.6,L2=1;add(g,cyl(.42,.5,.25,48),base,J0.x,4.85,J0.z);
+  const link=(r,m)=>add(g,cyl(r,r,1,24),m),set=(o,a,b)=>{o.position.copy(a).lerp(b,.5);t1.copy(b).sub(a);o.scale.set(1,t1.length(),1);o.quaternion.setFromUnitVectors(Y,t1.normalize())},t1=V(),t2=V(),t3=V();
+  const l0=link(.17,arm),l1=link(.14,base),l1b=link(.1,arm),l2=link(.11,arm),l3=link(.05,st),c1=link(.022,cable),c2=link(.02,cable);
+  const joint=(r)=>{const j=grp(g);add(j,cyl(r,r,.34,40),dk,0,0,0,Math.PI/2);for(const e of[-1,1])add(j,new THREE.TorusGeometry(r*.86,.012,8,60),shine(2.2),0,0,e*.18);return j},j1=joint(.2),j2=joint(.18),j3=joint(.14);j1.position.copy(J1);set(l0,J0,J1);
+  const hand=grp(g),grip=grp(hand);add(grip,rbox(1.5,.09,.14,.02),st,0,.1,0);for(const e of[-1,1])add(grip,rbox(.12,.24,.2,.02),st,e*.66,.0,0);
+  const elbow=V(),wrist=V(),reach=h=>{wrist.copy(h).add(t3.set(0,.32,0));t1.copy(wrist).sub(J1);const d=t1.length(),k=Math.max(1,d/(L1+L2)*1.015),a=L1*k,b=L2*k,m=(a*a-b*b+d*d)/(2*d),u=Math.sqrt(Math.max(0,a*a-m*m));t1.normalize();t2.set(-.12,1,.1).addScaledVector(t1,-t2.dot(t1)).normalize();elbow.copy(J1).addScaledVector(t1,m).addScaledVector(t2,u);elbow.y=Math.min(elbow.y,4.35);set(l1,J1,elbow);l1b.visible=false;set(l2,elbow,wrist);set(l3,wrist,t3.copy(h).add(t2.set(0,.08,0)));set(c1,t1.copy(J1).add(t3.set(.13,.06,.13)),t2.copy(elbow).add(t3.set(.1,.06,.1)));const e2=elbow.clone().add(t3.set(.1,.03,.1));set(c2,e2,t2.copy(wrist).add(t3.set(.08,.05,.08)));j2.position.copy(elbow);j3.position.copy(wrist)};
+  /* ---- poses ---- */
+  const lq=new THREE.Quaternion(),slot=(o,p,q)=>{const h=HR/2;p.set(0,.57+o.rise-(1-o.up)*1.5+Math.cos(o.lean)*h,o.z+Math.sin(o.lean)*h).applyMatrix4(KM);q.copy(KQ).multiply(lq.setFromAxisAngle(X,o.lean))};
+  const DP=V(.75,2.1,.42),DQ=new THREE.Quaternion(),sp=V(),sq=new THREE.Quaternion(),b1=V(),b2=V(),dp=V();
+  // k: 0 in the rack, 1 held up
+  const fly=(o,k)=>{slot(o,sp,sq);const a=1-k;b1.copy(sp).y+=1.35;b2.copy(dp).add(t1.set(.75,.55,-.1));o.pos.set(0,0,0).addScaledVector(sp,a*a*a).addScaledVector(b1,3*a*a*k).addScaledVector(b2,3*a*k*k).addScaledVector(dp,k*k*k);o.rot.copy(sq).slerp(DQ,ss(.18,.95,k));o.s=lerp(HR,HD,ss(.12,.95,k))};
+  const gp=V(),gq=new THREE.Quaternion(),gf=V(),gfq=new THREE.Quaternion(),top=(o,p,q)=>{q.copy(o.rot);p.copy(Y).applyQuaternion(o.rot).multiplyScalar(o.s/2).add(o.pos)};
+  // zones: where the wheel turns through certificates instead of changing page
+  const zone=[add(g,box(3.6,2.7,.3),hide,.75,2.1,.42),add(K,box(2.4,2.5,3.8),hide,0,1.4,-.35)];
+  flare(g,'#2b6f7a',.3,8,0,2.6,-6);const du=dust(g,120,[-5,5,.2,4.6,-6,3],.013);
+  let want=0,held=-1,open=0,mode='rest',mt=0,hurry=1,tt=9,calm=false,wide=.6;
+  const begin=m=>{mode=m;mt=0},H=()=>cards[held];
+  const group=k=>{open=k;for(const c of cards)c.pk.layers.set(c.gi===k?0:1)};group(0);
+  return{name:'certifications',port:[1,4],root:g,floor:true,grid:1,fog:['#02070b',.046],picks,zone,drag:false,swipe:true,tags:false,uiAt:.7,outTime:.8,glide:.3,anchor:()=>V(),
+    pose:{enter:[V(-2.6,4.2,10.8),V(0,1.7,-1)],view:[V(0,2.4,8),V(0,2.12,0)],exit:[V(0,2.4,3.6),V(0,2.2,-3)],phone:[V(1.05,2.45,12.4),V(1.05,2.35,0)]},fov:40,shift:[0,0],
+    lights:{key:[[-3,5.4,5],[0,1.4,-.6],'#dcefff',170,.7],rim:[[3.4,4.6,-5],[0,1,-.6],'#a4efe6',110,.7],p:[[[1,.7,2.4],ICE,5,6],[[-3,1.2,1],ICE,8,7],[[3.4,1.4,1.5],ICE,9,7]]},
+    show(i){if(cards[i]){want=i;crisp(cards[i])}},
+    enter(x){calm=x.calm;hall.g.visible=true;hall.g.position.x=1.35;hall.level(.8);want=x.sel>=0?x.sel:0;held=-1;group(cards[want]?.gi||0);acc.copy(open?AMB:TEAL);for(const c of cards){c.up=calm&&c.gi===open?1:0;c.rise=0;c.lean=-.1}crisp(cards[want]);tt=calm?9:0;begin('rest')},
+    leave(){hall.g.visible=false;hall.g.position.x=0},
+    click(i){return i===held&&i===want?{view:i}:i},
+    tick(t,dt,x){hall.tick(t);du.tick(t);tt+=dt;mt+=dt*hurry;const n=cards.length;if(!n)return;
+      dp.copy(DP);if(!calm)dp.y+=Math.sin(t*1.5)*.012;dp.y+=x.out*1.3;DQ.setFromEuler(eu.set(calm?0:-x.py*.035,calm?-.06:-.06+x.px*.06,0));
+      // what the arm does next. It always goes for the newest choice, so fast scrolling never queues up swaps.
+      if(calm&&held!==want){held=want;group(cards[want].gi);begin('hold')}
+      if(mode==='rest'&&tt>.55){gf.copy(gp);gfq.copy(gq);begin('move')}
+      else if(mode==='hold'&&held!==want){hurry=1;begin('put')}
+      else if(mode==='put'&&mt>=PUT){top(H(),gf,gfq);held=-1;group(cards[want].gi);begin('move')}
+      else if(mode==='move'){const c=cards[want];if(c.gi!==open)group(c.gi);if(mt>=MOVE&&c.up>.93){held=want;begin('lift')}}
+      else if(mode==='lift'){hurry=held!==want?1.8:1;if(mt>=LIFT){hurry=1;begin('hold')}}
+      const w=cards[want],k=mode==='hold'?1:mode==='lift'?ez(mt/LIFT):mode==='put'?1-ez(mt/PUT):0;
+      acc.lerp(open?AMB:TEAL,calm?1:1-Math.exp(-6*dt));for(const[m,i]of lit)m.color.copy(acc).multiplyScalar(i);if(x.pts)for(const p of x.pts)p.color.copy(acc);
+      for(const c of cards){const on=c.gi===open,h=x.hit&&x.hit.id===c.i&&c.i!==held;c.up=damp(c.up,on&&tt>.15+c.n*.025&&x.out<.05?1:0,calm?99:on?9:12,dt);
+        // like flicking through a crate: the ones in front of your choice lean forward so you can see it
+        c.lean=damp(c.lean,on&&w.gi===open&&c.n<w.n?.3:-.1,calm?99:11,dt);c.rise=damp(c.rise,c===w&&c.i!==held&&on?.2:h?.13:0,calm?99:14,dt);
+        if(c.i===held)fly(c,k);else{slot(c,c.pos,c.rot);c.s=HR}
+        c.q.visible=c.up>.02||c.i===held;c.q.position.copy(c.pos);c.q.quaternion.copy(c.rot);c.q.scale.setScalar(c.s);
+        const f=c.i===held?k:0;c.b=damp(c.b,f>.5?.86:h||c===w?.76:.56,7,dt);if(c.m.map)c.m.color.setScalar(c.b);c.em.color.copy(acc).multiplyScalar(lerp(h||c===w?1.8:1.05,2.5,f))}
+      // the grip rides on the certificate, or glides along the rack between two of them
+      if(held>=0){top(H(),gp,gq);wide=lerp(.6,1,ss(.12,.95,k))}
+      else if(mode==='move'){top(w,sp,sq);const e=ez(clamp(mt/MOVE));gp.copy(gf).lerp(sp,e);gp.y+=Math.sin(e*Math.PI)*.18;gq.copy(gfq).slerp(sq,e);wide=.6}
+      else{gp.set(1.6,3.3,.1);gq.identity();wide=.6}
+      hand.position.copy(gp);hand.quaternion.copy(gq);grip.scale.set(wide,lerp(.75,1,(wide-.6)/.4),1);reach(gp)}};
 }
+const eu=new THREE.Euler(),ez=t=>{t=clamp(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
