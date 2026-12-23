@@ -24,7 +24,7 @@ export const ABOUT = {
   // the four lines on the About page. The items below are the longer version, used by the terminal and search engines.
   facts: [['Education', 'B.E. CSE (Cyber Security), CGPA 8.41'], ['SafeNServe', 'Web Developer Intern'], ['Yuva Technologies', 'Full Stack Intern'], ['Certified', 'VAPT and WAPT, ThunderCipher']],
   items: [
-    {name: 'SafeNServe', big: 'Web Developer Intern', text: 'Built responsive, cross-browser interfaces for safenserve.in and connected them to REST APIs. Debugged and tested features before release, working in Agile sprints with regular reviews.', tags: ['HTML and CSS', 'JavaScript', 'REST APIs', 'Git', 'Agile'], link: ['Visit safenserve.in', 'https://safenserve.in']},
+    {name: 'SafeNServe', big: 'Web Developer Intern', text: 'Built responsive, cross-browser interfaces for SafeNServe and connected them to REST APIs. Debugged and tested features before release, working in Agile sprints with regular reviews.', tags: ['HTML and CSS', 'JavaScript', 'REST APIs', 'Git', 'Agile']},
     {name: 'Yuva Technologies', big: 'Full Stack Intern', text: 'Built complete modules from end to end: database schema, server routes, validation and front end.', tags: ['Node.js', 'SQL', 'REST APIs', 'JavaScript']},
     {name: 'Education', big: 'B.E. CSE (Cyber Security), CGPA 8.41', text: 'Chennai Institute of Technology. Before that, 88% in Class XII at Narayana E Techno School and 89% in Class X at Velammal Vidyashram.'},
     {name: 'Off the keyboard', big: 'District cricketer, U-16', text: 'Played for Chengalpattu district. Same instincts as security work: read the field, wait, then commit. I speak English, Hindi and Tamil. One more thing: a picture remembers more than it shows. Ask mine.'},
@@ -68,7 +68,7 @@ export const WINS = {
   items: [
     {name: '3x CTF winner', tag: 'Capture the flag', big: '3X CTF WINS', text: '2nd place and Best Writeup at MassX CTF 2026. 3rd prize at Mirage CTF, Amrita Vishwa Vidyapeetham. 3rd at ExoQuest.'},
     {name: '1x Bug bounty winner', tag: 'Bug hunting', big: '1X BUG BOUNTY', text: '336 vulnerability reports went in to MyOnne. Six were accepted, and one was mine. Also 7th in the Multiverse bug bounty, my first ever.'},
-    {name: '2x National hackathon finalist', tag: 'National level', big: '2X FINALIST', text: 'Two national-level hackathon finals. A working prototype both times.'},
+    {name: '3x National hackathon finalist', tag: 'National level', big: '3X FINALIST', text: 'Reached the finals of three national-level hackathons.'},
     {name: '12th place, CIT Codeathon', tag: 'Competitive coding', big: '12TH PLACE', text: 'Three rounds of algorithms against more than 2,500 coders. Finished 12th.'},
     {name: '5x CTF finalist', tag: 'Capture the flag', big: '5X FINALIST', text: 'Five finals, including 4th of 1,500+ teams at Null Origin, top 10 at PINAKA, 8th at UNI6CTF and the finals at Zodiak, VIT Vellore.'},
   ]};

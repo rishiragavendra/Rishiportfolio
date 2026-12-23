@@ -5,13 +5,15 @@
 ------------------------------------------------------------------- */
 export const CASES = {
   'EXIT': {
+    role: 'I built the entire website myself.',
     problem: 'Phone and passkey sign-in makes a crypto wallet easy to start, but it raises a harder question: what happens to your money if the service that made it easy disappears?',
     solution: 'EXIT treats recovery as something you prove, not something you are promised. A second app on a separate origin, with its own passkey, can withdraw funds without the main app or its API. Rehearsing that exit on chain is what unlocks a higher spending limit.',
     features: ['Sign up and pay with a phone number and a device passkey, with no seed phrase', 'An independent Exit Portal that talks to the chain directly', 'An on-chain recovery drill that raises the daily limit from 25 to 250 test USDC for 90 days', 'A "kill the app" demo that stops the main app and API, then withdraws anyway'],
     engineering: ['ERC-4337 smart accounts that validate P-256 WebAuthn signatures', 'Spending policy enforced in the contract, not in the interface', 'Phone recovery is delayed and can be cancelled by an existing key', 'Published threat model, security report and test report'],
-    status: 'Testnet prototype built by the EXIT team for Code Relay 5.0. Its test report of 12 December 2026 records 54 passing tests across contracts, SDK, API and browser. The contracts have not been independently audited.',
+    status: 'Testnet prototype built for Code Relay 5.0. Its test report of 12 December 2026 records 54 passing tests across contracts, SDK, API and browser. The contracts have not been independently audited.',
     stack: ['TypeScript', 'React', 'Solidity', 'Foundry', 'viem', 'Hono', 'PostgreSQL', 'Playwright']},
   'Honey Chain': {
+    role: 'I built the entire website myself.',
     problem: 'Honey is easy to adulterate with sugar syrup and hard to check once it is in a jar. Buyers have to trust the label.',
     solution: 'BeeSure records each batch from hive to shelf. Hive readings, lab results and every custody handover are tied to a smart contract, and a QR scan shows the buyer the full history without a login.',
     features: ['Hive monitoring for sound, weight, temperature and humidity', 'Lab records for sugar adulteration, HMF, moisture and pollen, with a 0 to 100 quality score', 'QR verification with three outcomes: verified, suspicious or recalled', 'Installable web app with a camera scanner'],
