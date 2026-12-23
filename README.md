@@ -9,14 +9,17 @@ Double-click **run.bat**. Your browser opens by itself. Nothing needs to be inst
    `CEH Practical - EC-Council.png`
 3. Done. On your PC the page refreshes itself. Online, it updates when you push.
 
-New certificates appear first. For a date, a line of text or a "Verify" link, add the file name to `certifications/details.json`. This is optional. Photos can have a line of text the same way in `gallery/details.json`.
+New certificates appear first. For a date, a line of text or a "Verify" link, add the file name to `certifications/details.json`. `id` adds a certificate ID. This is optional. Photos can have a line of text the same way in `gallery/details.json`.
 
 ## Add photos
 Same thing with the **gallery** folder. The file name becomes the title.
 
 ## Change words, projects or achievements
 Everything is in **js/content.js**. To add a live project, copy one of the first four and set `live`, `shot` (a screenshot in `assets/live`) and `repo`.
-Keep the live projects at the top of the list.
+Keep the live projects at the top of the list. `cat` is the line under the name and `featured: true` marks a flagship.
+
+## Case studies
+They are in **js/cases.js**, one block per project. A field you leave out does not show. Add `role: 'What you did'` to say which part was yours.
 
 ## Change your photo or resume
 - Resume: replace `assets/Rishi_Ragavendra_R_Resume.pdf`, keeping the same name.
@@ -24,7 +27,8 @@ Keep the live projects at the top of the list.
 
 ## Put it online with Vercel
 Push this folder to GitHub and import it on vercel.com. `vercel.json` already has the settings, so change nothing.
-Every push runs `build.mjs`, which picks up new certificates and photos.
+Every push runs `build.mjs`, which picks up new certificates and photos and writes a plain HTML copy of your content for search engines.
+If your web address changes, replace the old one in `index.html`, `robots.txt`, `sitemap.xml` and `build.mjs`. The picture shown when someone shares your link is `assets/social.jpg`.
 
 ## The terminal
 Press the ` key, or the blinking cursor on Home. Type `help`. Type `mission` for the flag hunt.

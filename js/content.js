@@ -6,7 +6,11 @@
 export const ME = {
   name: 'Rishi Ragavendra\u00a0R',
   brand: 'Rishi',
+  role: 'Cybersecurity & full-stack development',
+  intro: 'I build secure applications, explore how systems fail and ship resilient software across web, blockchain and IoT.',
+  // the motto under the links on Home
   line: 'I break systems to find out how they die. Then I build the ones that refuse to.',
+  // shown by whoami in the terminal
   sub: 'Offensive security. Full stack. Still root at 3 am.',
   email: 'rishrag18@gmail.com',
   phone: '+91 79043 61250',
@@ -16,53 +20,54 @@ export const ME = {
 };
 export const ABOUT = {
   title: 'Every lock is a dare',
-  text: "I'm Rishi, a cyber security undergrad in Chennai. I read login pages like puzzles and problem statements like countdowns. I've shipped a wallet built to outlive its own app, honey you can trace back to the hive, and a power grid that thinks an hour ahead. Then I try to break them before anyone else can.",
+  text: "I'm a computer science undergraduate specialising in cyber security at Chennai Institute of Technology. I build full-stack applications, APIs and IoT systems, and I sharpen my security work through CTFs, bug bounties and hands-on pentest exams. I'm looking for a software engineering internship where secure code matters.",
   items: [
-    {name: 'SafeNServe', big: 'Web Developer Intern', text: 'Built responsive interfaces for safenserve.in, wired them to live REST APIs, and hunted defects down before release in an Agile team.', tags: ['JavaScript', 'REST APIs', 'Git', 'Agile'], link: ['Visit safenserve.in', 'https://safenserve.in']},
-    {name: 'Yuva Technologies', big: 'Full Stack Intern', text: 'Full modules, end to end: schema, server routes, validation, front end. If it had a request and a response, I had my hands in it.', tags: ['Node.js', 'SQL', 'REST APIs', 'JavaScript']},
+    {name: 'SafeNServe', big: 'Web Developer Intern', text: 'Built responsive, cross-browser interfaces for safenserve.in and connected them to REST APIs. Debugged and tested features before release, working in Agile sprints with regular reviews.', tags: ['HTML and CSS', 'JavaScript', 'REST APIs', 'Git', 'Agile'], link: ['Visit safenserve.in', 'https://safenserve.in']},
+    {name: 'Yuva Technologies', big: 'Full Stack Intern', text: 'Built complete modules from end to end: database schema, server routes, validation and front end.', tags: ['Node.js', 'SQL', 'REST APIs', 'JavaScript']},
     {name: 'Education', big: 'B.E. CSE (Cyber Security), CGPA 8.41', text: 'Chennai Institute of Technology. Before that, 88% in Class XII at Narayana E Techno School and 89% in Class X at Velammal Vidyashram.'},
-    {name: 'Off the keyboard', big: 'District cricketer, U-16', text: 'Played for Chengalpattu district. Same instincts as security work: read the field, wait, then hit hard. Speaks English, Hindi and Tamil. One more thing: a picture remembers more than it shows. Ask mine.'},
+    {name: 'Off the keyboard', big: 'District cricketer, U-16', text: 'Played for Chengalpattu district. Same instincts as security work: read the field, wait, then commit. I speak English, Hindi and Tamil. One more thing: a picture remembers more than it shows. Ask mine.'},
   ]};
 export const SKILLS = {
-  title: 'Arsenal', text: 'Six chips, all live. Pick one and see what it runs.',
+  title: 'Arsenal', text: 'Six areas I work in. Pick a chip to see the tools and the projects behind it.',
   items: [
-    {name: 'Offensive security', short: 'OFFSEC', text: 'VAPT and WAPT certified, each through a 12-hour practical. I find it, prove it, and write the report that gets it fixed.', tags: ['Burp Suite', 'Nmap', 'Wireshark', 'Metasploit', 'Linux']},
-    {name: 'Full stack', short: 'STACK', text: 'From the first schema to the last pixel. If it needs an API, a dashboard and a deploy by morning, good.', tags: ['React', 'Next.js', 'Node.js', 'Express', 'FastAPI', 'PostgreSQL', 'MongoDB']},
-    {name: 'AI and ML', short: 'AI / ML', text: 'Models that have to explain themselves. Credit scores, flood risk and grid demand, each with the reasons attached.', tags: ['Python', 'XGBoost', 'SHAP', 'GeoPandas']},
-    {name: 'Blockchain', short: 'CHAIN', text: 'Contracts where cheating leaves a mark. Role-gated custody, passkey smart accounts, and tests that try to rob them.', tags: ['Solidity', 'Hardhat', 'ERC-4337', 'WebAuthn']},
-    {name: 'Languages', short: 'CODE', text: 'The ones I think in, close to the metal and far from it.', tags: ['C', 'C++', 'Python', 'Java', 'TypeScript', 'SQL']},
-    {name: 'Problem solving', short: 'DSA', text: '400 problems down on LeetCode and a contest rating of 1622. The warm-up never stops.', tags: ['Algorithms', 'Data structures', 'DBMS', 'Networks', 'Operating systems']},
+    {name: 'Offensive security', short: 'OFFSEC', text: 'VAPT and WAPT certified, each through a 12-hour practical. I find the flaw, prove it, and write the report that gets it fixed.', tags: ['Burp Suite', 'Nmap', 'Wireshark', 'Metasploit', 'Linux'], used: ['MandateTrail', 'EXIT', 'TRACE']},
+    {name: 'Full stack', short: 'STACK', text: 'From database schema to interface: APIs, dashboards and deployment.', tags: ['React', 'Next.js', 'Node.js', 'Express', 'FastAPI', 'PostgreSQL', 'MongoDB'], used: ['Honey Chain', 'METRA', 'AuraCampus']},
+    {name: 'AI and ML', short: 'AI / ML', text: 'Models that have to explain themselves. Credit scores, flood risk and grid demand, each with the reasons attached.', tags: ['Python', 'XGBoost', 'SHAP', 'GeoPandas'], used: ['Green Grid Allocator', 'CredEcho', 'FloodFax AI']},
+    {name: 'Blockchain', short: 'CHAIN', text: 'Contracts where cheating leaves a mark. Role-gated custody, passkey smart accounts, and tests that try to rob them.', tags: ['Solidity', 'Hardhat', 'ERC-4337', 'WebAuthn'], used: ['EXIT', 'Honey Chain']},
+    {name: 'Languages', short: 'CODE', text: 'The languages I work in, from systems code to web services.', tags: ['C', 'C++', 'Python', 'Java', 'TypeScript', 'SQL'], used: ['Green Grid Desktop', 'OS Lab', 'METRA']},
+    {name: 'Problem solving', short: 'DSA', text: '400 problems solved on LeetCode, with a contest rating of 1622.', tags: ['Algorithms', 'Data structures', 'DBMS', 'Networks', 'Operating systems'], used: ['OS Lab', 'Abyssal Sync']},
   ]};
 const gh = r => 'https://github.com/rishiragavendra/' + r;
-/* live: the deployed site. shot: its picture. embed:false = that site blocks being shown inside other pages. */
+/* live: the deployed site. shot: its picture. embed:false = that site blocks being shown inside other pages.
+   cat: the line under the name. featured: marks a flagship. Case studies are in cases.js. */
 export const PROJECTS = {
-  title: 'Projects', text: 'Four are live right now. Step inside them without leaving. The beacons on the globe are the rest of my GitHub.',
+  title: 'Projects', text: 'Four are live, and you can open them from here. The beacons on the globe are the rest of my GitHub.',
   items: [
-    {name: 'EXIT', live: 'https://exit-proof-wallet.vercel.app/', shot: 'assets/live/exit.jpg', embed: false, repo: gh('exit'), text: 'A wallet designed to survive its own shutdown. Pay with a phone number and a fingerprint, then prove on chain that you can still get your money out if the app vanishes. A testnet prototype.', tags: ['TypeScript', 'ERC-4337', 'Passkeys', 'Base Sepolia']},
-    {name: 'Honey Chain', live: 'https://chainbeesure.vercel.app/', shot: 'assets/live/beesure.jpg', repo: gh('Beesure'), text: 'BeeSure: fake honey has nowhere to hide. Hive sensors, lab results and every handover go on chain, and one QR scan tells you what is really in the jar.', tags: ['Solidity', 'TypeScript', 'Hardhat', 'IoT', 'PWA']},
-    {name: 'Green Grid Allocator', live: 'https://green-grid-allocator.vercel.app/', shot: 'assets/live/greengrid.jpg', repo: gh('GreenGridAllocator'), text: 'A city power grid that thinks ahead. It forecasts demand, sun and wind every hour, then spends clean energy first and fossil fuel last.', tags: ['Python', 'XGBoost', 'FastAPI', 'Machine learning']},
-    {name: 'The Pink Citadel', live: 'https://the-pink-citadel.vercel.app/', shot: 'assets/live/pinkcitadel.jpg', text: 'A war room for the IPL 2027 auction. 200,961 deliveries analysed to find who gets better when the pressure gets worse.', tags: ['Sports analytics', 'Data modelling', 'Dashboard']},
-    {name: 'MandateTrail', at: [40.7, -74], repo: gh('MandateTrail'), text: 'A security sandbox for AI agents that handle money: signed authority, traced data and human approval on the exact payload. Simulated payments only.', tags: ['Python', 'Next.js', 'Agent security']},
-    {name: 'CareGuard', at: [51.5, -.1], repo: gh('CareGuard'), text: 'Emergency care that starts before the ambulance arrives. It picks the most suitable hospital, routes to it and warns the team. Uses synthetic patient data.', tags: ['Python', 'Optimisation', 'Healthcare']},
-    {name: 'TRACE', at: [30.7, 76.8], repo: gh('TRACE'), text: 'A drug-intelligence workbench for the Chandigarh Police Hackathon: coded slang, vendor networks, crypto trails and a hashed evidence locker.', tags: ['Python', 'FastAPI', 'Forensics']},
-    {name: 'METRA', at: [35.7, 139.7], repo: gh('METRA'), text: 'Built for Smart India Hackathon 2026. Weighing-instrument testing without the spreadsheets, on a rules engine aligned to OIML R 76.', tags: ['TypeScript', 'FastAPI', 'PostgreSQL']},
-    {name: 'CredEcho', at: [25.2, 55.3], repo: gh('CRED-ECHO'), text: 'Credit scores for small businesses the banks cannot see. GST, UPI and cash flow in, a 0 to 100 score with its reasons out.', tags: ['XGBoost', 'SHAP', 'Next.js', 'FastAPI']},
-    {name: 'FloodFax AI', at: [-23.5, -46.6], repo: gh('FLOOD-FAX-AI'), text: 'Flood risk for one exact address, from terrain, rainfall and flood history.', tags: ['GeoPandas', 'PostGIS', 'FastAPI', 'Next.js']},
-    {name: 'AuraCampus', at: [1.35, 103.8], repo: gh('AURA-CAMPUS'), text: 'The school portal, redesigned so students would open it on purpose. Student, parent and admin views on demo data.', tags: ['Next.js', 'TypeScript', 'Framer Motion']},
-    {name: 'Abyssal Sync', at: [-1.3, 36.8], repo: gh('Abyssal-Sync'), text: 'A clinic queue that moves in real time on every screen, and keeps going when the database does not.', tags: ['Node.js', 'Socket.io', 'Express']},
-    {name: 'Green Grid Desktop', at: [-33.9, 151.2], repo: gh('Javapbl'), text: 'The grid simulator rebuilt as a native Java desktop app, with its own dispatch engine and database.', tags: ['Java', 'Swing', 'SQLite']},
-    {name: 'OS Lab', at: [37.8, -122.4], repo: gh('OS'), text: 'Operating system internals, written by hand in C.', tags: ['C', 'Linux']},
+    {name: 'EXIT', cat: 'Fintech, passkeys, smart accounts', featured: true, live: 'https://exit-proof-wallet.vercel.app/', shot: 'assets/live/exit.jpg', embed: false, repo: gh('exit'), text: 'A wallet designed to survive its own shutdown. Pay with a phone number and a fingerprint, then prove on chain that you can still get your money out if the app vanishes. A testnet prototype.', tags: ['TypeScript', 'ERC-4337', 'Passkeys', 'Base Sepolia']},
+    {name: 'Honey Chain', cat: 'Blockchain, IoT, supply chain', featured: true, live: 'https://chainbeesure.vercel.app/', shot: 'assets/live/beesure.jpg', repo: gh('Beesure'), text: 'BeeSure traces honey from hive to jar. Hive sensor data, lab results and every handover are tied to a smart contract, and one QR scan shows the buyer what is really inside.', tags: ['Solidity', 'TypeScript', 'Hardhat', 'IoT', 'PWA']},
+    {name: 'Green Grid Allocator', cat: 'Machine learning, energy', featured: true, live: 'https://green-grid-allocator.vercel.app/', shot: 'assets/live/greengrid.jpg', repo: gh('GreenGridAllocator'), text: 'A smart-grid simulator that forecasts demand, sun and wind every hour, then uses clean energy first and fossil fuel last.', tags: ['Python', 'XGBoost', 'FastAPI', 'Machine learning']},
+    {name: 'The Pink Citadel', cat: 'Sports analytics', live: 'https://the-pink-citadel.vercel.app/', shot: 'assets/live/pinkcitadel.jpg', text: 'Auction intelligence for IPL 2027. It analyses 200,961 deliveries to find the players who perform best under pressure.', tags: ['Sports analytics', 'Data modelling', 'Dashboard']},
+    {name: 'MandateTrail', cat: 'AI agent security', featured: true, at: [40.7, -74], repo: gh('MandateTrail'), text: 'A security sandbox for AI agents that handle money: signed authority, traced data and human approval on the exact payload. Simulated payments only.', tags: ['Python', 'Next.js', 'Agent security']},
+    {name: 'CareGuard', cat: 'Healthcare, optimisation', at: [51.5, -.1], repo: gh('CareGuard'), text: 'Emergency coordination that starts before the ambulance arrives. It picks the most suitable hospital, routes to it and alerts the team. Uses synthetic patient data.', tags: ['Python', 'Optimisation', 'Healthcare']},
+    {name: 'TRACE', cat: 'Digital forensics', at: [30.7, 76.8], repo: gh('TRACE'), text: 'A drug-intelligence workbench for the Chandigarh Police Hackathon: coded slang, vendor networks, crypto trails and a hashed evidence locker.', tags: ['Python', 'FastAPI', 'Forensics']},
+    {name: 'METRA', cat: 'Metrology, compliance', featured: true, at: [35.7, 139.7], repo: gh('METRA'), text: 'Built for Smart India Hackathon 2026. Weighing-instrument testing without the spreadsheets, on a rules engine aligned to OIML R 76.', tags: ['TypeScript', 'FastAPI', 'PostgreSQL']},
+    {name: 'CredEcho', cat: 'Fintech, explainable AI', at: [25.2, 55.3], repo: gh('CRED-ECHO'), text: 'Credit scoring for small businesses with no credit history. It turns GST, UPI and cash-flow signals into a 0 to 100 score and explains the reasons.', tags: ['XGBoost', 'SHAP', 'Next.js', 'FastAPI']},
+    {name: 'FloodFax AI', cat: 'Geospatial risk', at: [-23.5, -46.6], repo: gh('FLOOD-FAX-AI'), text: 'Flood risk for one exact address, from terrain, rainfall and flood history.', tags: ['GeoPandas', 'PostGIS', 'FastAPI', 'Next.js']},
+    {name: 'AuraCampus', cat: 'Education, interface design', at: [1.35, 103.8], repo: gh('AURA-CAMPUS'), text: 'A redesigned school portal with student, parent and admin dashboards, running on demo data.', tags: ['Next.js', 'TypeScript', 'Framer Motion']},
+    {name: 'Abyssal Sync', cat: 'Real-time systems', at: [-1.3, 36.8], repo: gh('Abyssal-Sync'), text: 'A clinic queue that moves in real time on every screen, and keeps going when the database does not.', tags: ['Node.js', 'Socket.io', 'Express']},
+    {name: 'Green Grid Desktop', cat: 'Desktop software, energy', at: [-33.9, 151.2], repo: gh('Javapbl'), text: 'The grid simulator rebuilt as a native Java desktop app, with its own dispatch engine and database.', tags: ['Java', 'Swing', 'SQLite']},
+    {name: 'OS Lab', cat: 'Operating systems', at: [37.8, -122.4], repo: gh('OS'), text: 'Operating system exercises in C and shell: process creation, system calls, scheduling and Unix commands rebuilt by hand.', tags: ['C', 'Linux']},
   ]};
-export const CERTS = {title: 'Certifications', text: 'The vault is open. Drag to turn the ring, pick one to pull it out.', items: []};
+export const CERTS = {title: 'Certifications', text: 'Security, networking, development and AI. Drag to turn the ring, or pick one to inspect it.', items: []};
 /* name: list and heading. big: large text on the 3D plate. tag: small text on the plate. */
 export const WINS = {
-  title: 'Achievements', text: 'Results under a clock. Pick a plate.',
+  title: 'Achievements', text: 'CTFs, bug bounties, hackathons and coding contests.',
   items: [
     {name: '3x CTF winner', tag: 'Capture the flag', big: '3X CTF WINS', text: '2nd place and Best Writeup at MassX CTF 2026. 3rd prize at Mirage CTF, Amrita Vishwa Vidyapeetham. 3rd at ExoQuest.'},
     {name: '1x Bug bounty winner', tag: 'Bug hunting', big: '1X BUG BOUNTY', text: '336 vulnerability reports went in to MyOnne. Six were accepted, and one was mine. Also 7th in the Multiverse bug bounty, my first ever.'},
-    {name: '2x National hackathon finalist', tag: 'National level', big: '2X FINALIST', text: 'Two national-level hackathon finals. Little sleep, working prototypes both times.'},
+    {name: '2x National hackathon finalist', tag: 'National level', big: '2X FINALIST', text: 'Two national-level hackathon finals. A working prototype both times.'},
     {name: '12th place, CIT Codeathon', tag: 'Competitive coding', big: '12TH PLACE', text: 'Three rounds of algorithms against more than 2,500 coders. Finished 12th.'},
     {name: '5x CTF finalist', tag: 'Capture the flag', big: '5X FINALIST', text: 'Five finals, including 4th of 1,500+ teams at Null Origin, top 10 at PINAKA, 8th at UNI6CTF and the finals at Zodiak, VIT Vellore.'},
   ]};
-export const GALLERY = {title: 'Gallery', text: 'Proof of the late nights. Drag across, pick one to open it.', items: []};
-export const CONNECT = {title: 'Make contact', text: 'Got a system that needs breaking, or an idea that needs building? Send a signal. I answer.', note: 'One of these dishes is blinking out of step.'};
+export const GALLERY = {title: 'Gallery', text: 'Competitions and the people I played them with. Drag across, or pick one to open it.', items: []};
+export const CONNECT = {title: 'Let\'s build something secure', text: 'Open to software engineering internships, security work and collaborations. Email is the fastest way to reach me.', note: 'One of these dishes is blinking out of step.'};

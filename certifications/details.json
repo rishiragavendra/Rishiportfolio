@@ -1,10 +1,12 @@
 {
  "Certified WAPT Practitioner - ThunderCipher": {
   "date": "Nov 2026",
+  "id": "TC-WAPT-2026-9CD739",
   "text": "12-hour practical exam in web application attack, validation and exploitation."
  },
  "Certified VAPT Practitioner - ThunderCipher": {
   "date": "Nov 2026",
+  "id": "TC-2026-VAPT-II2ER3",
   "text": "12-hour practical exam in network pentesting and privilege escalation."
  },
  "CyberOps Associate - Cisco": {

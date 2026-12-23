@@ -20,5 +20,20 @@ export function list(folder) {
 }
 fs.rmSync(out, {recursive: true, force: true});
 fs.mkdirSync(out);
-for (const f of ['index.html', 'css', 'js', 'assets', 'certifications', 'gallery', 'backup', 'robots.txt']) fs.cpSync(path.join(root, f), path.join(out, f), {recursive: true});
+for (const f of ['index.html', 'css', 'js', 'assets', 'certifications', 'gallery', 'backup', 'robots.txt', 'sitemap.xml']) fs.cpSync(path.join(root, f), path.join(out, f), {recursive: true});
 for (const f of ['certifications', 'gallery']) { const l = list(f); fs.writeFileSync(path.join(out, f, 'list.json'), JSON.stringify(l)); console.log(`${f}: ${l.length} pictures`); }
+
+// The same words as plain HTML, for search engines and for visitors without JavaScript.
+try {
+  const load = f => import('data:text/javascript;base64,' + fs.readFileSync(path.join(root, 'js', f)).toString('base64'));
+  const c = await load('content.js'), {CASES} = await load('cases.js'), page = path.join(out, 'index.html'), site = 'https://rishiragavendraportfolio.vercel.app/';
+  const esc = s => String(s).replace(/[&<>"]/g, x => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[x])), p = s => s ? `<p>${esc(s)}</p>` : '', a = (u, t) => u ? ` <a href="${esc(u)}">${t}</a>` : '';
+  const part = (d, one) => `<h2>${esc(d.title)}</h2>${p(d.text)}${d.items.map(one).join('')}`, head = (x, sub) => `<h3>${esc(x.name)}</h3>${p(sub)}${p(x.text)}`;
+  const certs = list('certifications');
+  const html = p(c.ME.intro) + part(c.ABOUT, x => head(x, x.big)) + part(c.SKILLS, x => head(x) + p(x.tags.join(', '))) +
+    part(c.PROJECTS, x => { const s = CASES[x.name]; return head(x, x.cat) + p(x.tags.join(', ')) + (s ? p(s.problem) + p(s.solution) + p(s.status) : '') + `<p>${a(x.live, 'Live site')}${a(x.repo, 'Source code')}</p>`; }) +
+    `<h2>Certifications</h2><ul>${certs.map(x => `<li>${esc([x.name, x.issuer, x.date].filter(Boolean).join(', '))}${a(x.link, 'Verify')}</li>`).join('')}</ul>` + part(c.WINS, x => head(x)) + `<h2>Contact</h2><p><a href="mailto:${c.ME.email}">${c.ME.email}</a></p>`;
+  const works = {'@context': 'https://schema.org', '@type': 'ItemList', name: 'Projects by Rishi Ragavendra R', itemListElement: c.PROJECTS.items.map((x, i) => ({'@type': 'ListItem', position: i + 1, item: {'@type': 'SoftwareSourceCode', name: x.name, description: x.text, keywords: x.tags.join(', '), url: x.live || x.repo, codeRepository: x.repo, author: {'@type': 'Person', name: 'Rishi Ragavendra R', url: site}}}))};
+  fs.writeFileSync(page, fs.readFileSync(page, 'utf8').replace('<!--content-->', () => html).replace('</head>', () => `<script type="application/ld+json">${JSON.stringify(works).replace(/</g, '\\u003c')}</script>\n</head>`));
+  console.log('plain HTML version added');
+} catch (e) { console.warn('The plain HTML version was skipped: ' + e.message); }
