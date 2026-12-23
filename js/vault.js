@@ -8,8 +8,8 @@ const F0=.95,GAP=.29,FRONT=F0+.14,ROOM=10;
 const PUT=.44,MOVE=.16,LIFT=.54;
 export default function(scene,hall){
   const g=grp(scene),dk=metal('#1a1e24',.38,{rep:2}),base=metal('#1a1e24',.36,{rep:3,brushed:true}),st=metal('#6d7883',.3,{rep:2,brushed:true}),arm=metal('#a9b4bd',.34,{brushed:true}),frame=metal('#1b1f26',.34,{brushed:true}),mat=new THREE.MeshBasicMaterial({color:'#04090b'}),cable=matte('#0b0d11',.5),hide=new THREE.MeshBasicMaterial({visible:false});
-  // everything that glows in the colour of the open group: teal for courses, gold for competitions
-  const acc=new THREE.Color(ICE),TEAL=new THREE.Color(ICE),AMB=new THREE.Color(GOLD),lit=[],shine=i=>{const m=glow(ICE,i);lit.push([m,i]);return m};
+  // everything on the rack, the arm and the platform that glows
+  const acc=new THREE.Color(GOLD),AMB=new THREE.Color(GOLD),lit=[],shine=i=>{const m=glow(ICE,i);lit.push([m,i]);return m};
   // platform
   const pf=grp(g,.75,0,.1);pf.scale.setScalar(.66);add(pf,lathe([[0,0],[3.1,0],[3.1,.1],[3,.16],[2.6,.17],[2.56,.25],[1.9,.27],[1.86,.21],[0,.21]],160),base);for(const[r,y,i]of[[3.05,.135,1],[2.22,.268,1.3]])add(pf,new THREE.TorusGeometry(r,.013,8,180),shine(i),0,y,0,Math.PI/2);inst(pf,rbox(.09,.05,.22,.01),st.clone(),48,(d,i)=>{const a=i/48*TAU;d.position.set(Math.cos(a)*2.78,.185,Math.sin(a)*2.78);d.rotation.y=-a+Math.PI/2});
   // rack
@@ -45,7 +45,7 @@ export default function(scene,hall){
     pose:{enter:[V(-2.6,4.2,10.8),V(0,1.7,-1)],view:[V(0,2.4,8),V(0,2.12,0)],exit:[V(0,2.4,3.6),V(0,2.2,-3)],phone:[V(1.05,2.45,12.4),V(1.05,2.35,0)]},fov:40,shift:[0,0],
     lights:{key:[[-3,5.4,5],[0,1.4,-.6],'#dcefff',170,.7],rim:[[3.4,4.6,-5],[0,1,-.6],'#a4efe6',110,.7],p:[[[1,.7,2.4],ICE,5,6],[[-3,1.2,1],ICE,8,7],[[3.4,1.4,1.5],ICE,9,7]]},
     show(i){if(cards[i]){want=i;crisp(cards[i])}},
-    enter(x){calm=x.calm;hall.g.visible=true;hall.g.position.x=1.35;hall.level(.8);want=x.sel>=0?x.sel:0;held=-1;group(cards[want]?.gi||0);first=cards[want]?.n||0;acc.copy(open?AMB:TEAL);for(const c of cards){c.up=0;c.rise=0;c.z=place(c)??F0}crisp(cards[want]);tt=calm?9:0;begin('rest')},
+    enter(x){calm=x.calm;hall.g.visible=true;hall.g.position.x=1.35;hall.level(.8);want=x.sel>=0?x.sel:0;held=-1;group(cards[want]?.gi||0);first=cards[want]?.n||0;acc.copy(AMB);for(const c of cards){c.up=0;c.rise=0;c.z=place(c)??F0}crisp(cards[want]);tt=calm?9:0;begin('rest')},
     leave(){hall.g.visible=false;hall.g.position.x=0},
     click(i){return i===held&&i===want?{view:i}:i},
     tick(t,dt,x){hall.tick(t);du.tick(t);tt+=dt;mt+=dt*hurry;const n=cards.length;if(!n)return;
@@ -58,7 +58,7 @@ export default function(scene,hall){
       else if(mode==='move'){const c=cards[want];if(c.gi!==open){group(c.gi);first=c.n}if(mt>=MOVE&&c.up>.93){held=want;first=c.n;begin('lift')}}
       else if(mode==='lift'){hurry=held!==want?1.8:1;if(mt>=LIFT){hurry=1;begin('hold')}}
       const w=cards[want],k=mode==='hold'?1:mode==='lift'?ez(mt/LIFT):mode==='put'?1-ez(mt/PUT):0;
-      acc.lerp(open?AMB:TEAL,calm?1:1-Math.exp(-6*dt));for(const[m,i]of lit)m.color.copy(acc).multiplyScalar(i);if(x.pts)for(const p of x.pts)p.color.copy(acc);
+      for(const[m,i]of lit)m.color.copy(acc).multiplyScalar(i);if(x.pts)for(const p of x.pts)p.color.copy(acc);
       for(const c of cards){const on=c.gi===open,h=x.hit&&x.hit.id===c.i&&c.i!==held;const z=on?place(c):null,far=z!==null&&Math.abs(z-c.z)>GAP*2.5;
         // short moves slide along the rack; long ones duck under it and come up in the new place
         if(c.i===held){if(mode!=='lift')c.z=z}else if(z!==null){if(far){if(c.up<.06||calm)c.z=z}else c.z=damp(c.z,z,calm?99:11,dt)}

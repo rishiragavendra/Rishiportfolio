@@ -1,4 +1,9 @@
 {
+ "Google AI Professional Certificate - Google": {
+  "date": "Dec 2026",
+  "text": "The full Google AI programme, from fundamentals to building apps.",
+  "link": "https://www.coursera.org/account/accomplishments/specialization/S8GYZ2EE6ISR"
+ },
  "Certified WAPT Practitioner - ThunderCipher": {
   "date": "Nov 2026",
   "id": "TC-WAPT-2026-9CD739",
@@ -18,11 +23,6 @@
   "text": "Cleared on the first attempt with 85%.",
   "link": "https://thecyberledger.org/verify/TCL-CERT-A3-B00D4C96E3"
  },
- "Google AI Professional Certificate - Google": {
-  "date": "Dec 2026",
-  "text": "The full Google AI programme, from fundamentals to building apps.",
-  "link": "https://www.coursera.org/account/accomplishments/specialization/S8GYZ2EE6ISR"
- },
  "Cybersecurity Analyst Job Simulation - TCS": {
   "date": "Dec 2026",
   "text": "Identity and access management strategy, through Forage."
@@ -34,6 +34,11 @@
  "Cyber Job Simulation - Deloitte": {
   "date": "Oct 2026",
   "text": "Web log analysis and breach investigation, through Forage."
+ },
+ "Introduction to Networking - NVIDIA": {
+  "date": "May 2026",
+  "text": "IP addressing, protocols, routing and switching, and network security, through Coursera.",
+  "link": "https://www.coursera.org/verify/UOC3EAAK18T8"
  },
  "Networking Basics - Cisco": {
   "date": "Nov 2026",
