@@ -16,7 +16,7 @@ New certificates appear first. For a date, a line of text or a "Verify" link, ad
 To hide a certificate for now, move its picture to `hidden/certifications`. Move it back to show it again.
 
 ## Add photos
-Same thing with the **gallery** folder. The file name becomes the title.
+Same thing with the **gallery** folder. The file name becomes the title. Pictures in `hidden/gallery` are not shown.
 
 ## Change words, projects or achievements
 Everything is in **js/content.js**. To add a live project, copy one of the first four and set `live`, `shot` (a screenshot in `assets/live`) and `repo`.
