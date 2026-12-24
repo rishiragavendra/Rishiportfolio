@@ -113,4 +113,4 @@ export const WINS = {
     {name: '5x CTF finalist', tag: 'Capture the flag', big: '5X FINALIST', text: 'Five finals, including 4th of 1,500+ teams at Null Origin, top 10 at PINAKA, 8th at UNI6CTF and the finals at Zodiak, VIT Vellore.'},
   ]};
 export const GALLERY = {title: 'Gallery', text: 'Competitions and the people I played them with. Drag across, or pick one to open it.', items: []};
-export const CONNECT = {title: 'Let\'s build something secure', text: 'Open to software engineering internships, security work and collaborations. Email is the fastest way to reach me.', note: 'One of these dishes is blinking out of step.'};
+export const CONNECT = {title: 'Let\'s build something secure', text: 'Hiring, or have something in mind? Write to me here and it lands straight in my inbox.', note: 'Messages reach my Gmail through FormSubmit. Also, one of these dishes is blinking out of step.'};
