@@ -22,7 +22,7 @@ export const ABOUT = {
   title: "Hi, I'm Rishi.",
   text: "I'm a 3x CTF winner studying cyber security at Chennai Institute of Technology. I build full-stack apps, then test them the way an attacker would. Along the way I've won a bug bounty, reached three national hackathon finals and built projects across web, blockchain, IoT and machine learning.",
   // the lines on the About page. The items below are the longer version, used by the terminal and search engines.
-  facts: [['CTF record', '3x winner, 5x finalist, 4th of 1,500+ at Null Origin'], ['Problem solving', '400 on LeetCode, 12th of 2,500+ at CIT Codeathon'], ['Education', 'B.E. CSE (Cyber Security), CGPA 8.41'], ['SafeNServe', 'Web Developer Intern'], ['Yuva Technologies', 'Full Stack Intern'], ['Certified', 'VAPT and WAPT, ThunderCipher']],
+  facts: [['CTF record', '3x winner, 5x finalist, 4th of 1,500+ at Null Origin'], ['Problem solving', '400+ on LeetCode, 12th of 2,500+ at CIT Codeathon'], ['Education', 'B.E. CSE (Cyber Security), CGPA 8.41'], ['SafeNServe', 'Web Developer Intern'], ['Yuva Technologies', 'Full Stack Intern'], ['Certified', 'VAPT, WAPT, Google AI, Cisco CyberOps, NVIDIA Networking']],
   items: [
     {name: 'SafeNServe', big: 'Web Developer Intern', text: 'Built responsive, cross-browser interfaces for SafeNServe and connected them to REST APIs. Debugged and tested features before release, working in Agile sprints with regular reviews.', tags: ['HTML and CSS', 'JavaScript', 'REST APIs', 'Git', 'Agile']},
     {name: 'Yuva Technologies', big: 'Full Stack Intern', text: 'Built complete modules from end to end: database schema, server routes, validation and front end.', tags: ['Node.js', 'SQL', 'REST APIs', 'JavaScript']},
@@ -38,7 +38,7 @@ export const SKILLS = {
     {name: 'AI and ML', short: 'AI / ML', text: 'Models that have to explain themselves. Credit scores, flood risk and grid demand, each with the reasons attached.', tags: ['Python', 'XGBoost', 'SHAP', 'GeoPandas'], used: ['Green Grid Allocator', 'CredEcho', 'The Pink Citadel', 'CareGuard', 'FloodFax AI', 'TRACE']},
     {name: 'Blockchain', short: 'CHAIN', text: 'Contracts where cheating leaves a mark. Role-gated custody, passkey smart accounts, and tests that try to rob them.', tags: ['Solidity', 'Hardhat', 'ERC-4337', 'WebAuthn'], used: ['EXIT', 'Honey Chain']},
     {name: 'Languages and tools', short: 'TOOLS', keys: true, text: 'What I build and test with, from systems code to smart contracts. Pick a key.', tags: ['Python', 'JavaScript', 'TypeScript', 'Java', 'C', 'C++', 'Solidity', 'SQL'], used: []},
-    {name: 'Problem solving', short: 'DSA', text: '400 problems solved on LeetCode, with a contest rating of 1622.', tags: ['Algorithms', 'Data structures', 'DBMS', 'Networks', 'Operating systems'], used: ['CareGuard', 'Abyssal Sync', 'Green Grid Allocator']},
+    {name: 'Problem solving', short: 'DSA', text: '400+ problems solved on LeetCode, with a contest rating of 1,720. That is the top 13%.', tags: ['Algorithms', 'Data structures', 'DBMS', 'Networks', 'Operating systems'], used: ['LeetCode', 'CodeChef']},
   ]};
 /* The keyboard on Skills, in rows of eight. The logos are one picture, assets/keys.jpg, in this same order.
    used: the projects whose code uses it. note: shown instead when there are none. glow: the light under the key when it is picked. */
@@ -75,6 +75,11 @@ export const TOOLS = [
   {name: 'Wireshark', glow: '#4a9dff', note: 'Security testing'},
   {name: 'Metasploit', glow: '#4a9dff', note: 'Security testing'},
   {name: 'Nmap', glow: '#7ff5dc', note: 'Security testing'},
+];
+/* Profiles shown on the Skills ring, by name, like projects. The ring turns by itself when a skill shows only these. */
+export const PROFILES = [
+  {name: 'LeetCode', id: 'Rishi_Ragavendra_R', live: 'https://leetcode.com/u/Rishi_Ragavendra_R/', shot: 'assets/live/leetcode.jpg', cat: '400+ solved, contest rating 1,720'},
+  {name: 'CodeChef', id: 'rishi_rag_18', live: 'https://www.codechef.com/users/rishi_rag_18', shot: 'assets/live/codechef.jpg', cat: '260+ problems solved'},
 ];
 const gh = r => 'https://github.com/rishiragavendra/' + r;
 /* live: the deployed site. shot: its picture. cover: the picture used on the Skills screens when there is no shot. embed:false = that site blocks being shown inside other pages.

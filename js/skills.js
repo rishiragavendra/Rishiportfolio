@@ -1,8 +1,8 @@
 // A ring of screens turning round a light core in the server hall. Each skill fills the ring with its projects.
 import {THREE,V,ICE,BLUE,TAU,ss,lerp,damp,hdr,glow,metal,rbox,box,cyl,lathe,add,grp,inst,shaft,flare,dust,canvasTex,text,fit,mark,loadTex} from './kit.js';
 import {keyboard} from './keys.js';
-import {SKILLS,PROJECTS} from './content.js';
-const MAX=9,R=2.75,W=1.86,H=W*.625,CZ=-1.7,Y=2.2,find=n=>PROJECTS.items.find(p=>p.name===n);
+import {SKILLS,PROJECTS,PROFILES} from './content.js';
+const MAX=9,R=2.75,W=1.86,H=W*.625,CZ=-1.7,Y=2.2,find=n=>PROJECTS.items.find(p=>p.name===n)||PROFILES.find(p=>p.name===n);
 export default function(scene,hall){
   const g=grp(scene),st=metal('#6d7883',.3,{rep:2,brushed:true}),dk=metal('#1a1e24',.38,{rep:2}),base=metal('#1a1e24',.36,{rep:3,brushed:true}),frame=metal('#1b1f26',.34,{brushed:true});
   // the platform
@@ -15,8 +15,8 @@ export default function(scene,hall){
   const picks=[],scr=Array.from({length:MAX},(_,i)=>{const arm=grp(ring),q=grp(arm,0,Y,R),s=grp(q);add(s,rbox(W+.09,H+.09,.07,.018,3),frame,0,0,-.04);const m=new THREE.MeshBasicMaterial({map:blank}),em=glow(ICE,1);add(s,new THREE.PlaneGeometry(W,H),m,0,0,.001);for(const e of[-1,1]){add(s,box(.011,H+.09,.026),em,e*(W/2+.046),0,-.016);add(s,box(W+.1,.011,.026),em,0,e*(H/2+.046),-.016)}const pk=add(s,box(W,H,.12),new THREE.MeshBasicMaterial({visible:false}));picks.push([pk,i]);return{arm,q,s,m,em,f:0,b:.3}});
   flare(g,'#2b6f7a',.3,8,0,2.6,-6);const du=dust(g,110,[-5,5,.2,4.6,-6,.2],.013);
   // used: this skill's projects. n: how many. M: how many screens, repeating projects so the ring is never half empty
-  let kb=false,lift=0,used=[],n=1,M=6,front=0,rot=0,to=0,tt=9,sw=9,next=null,held=false,calm=false,wh=0;
-  const keys=keyboard(g),slots=()=>{M=n>=6?Math.min(n,MAX):n*Math.max(1,Math.floor(MAX/n));scr.forEach((s,i)=>{s.arm.visible=i<M;s.arm.rotation.y=i/M*TAU})},load=i=>{kb=!!SKILLS.items[i].keys;if(kb){keys.open(calm);return}used=SKILLS.items[i].used.filter(find);n=Math.max(1,used.length);slots()};load(0);
+  let kb=false,lift=0,auto=false,idle=0,used=[],n=1,M=6,front=0,rot=0,to=0,tt=9,sw=9,next=null,held=false,calm=false,wh=0;
+  const keys=keyboard(g),slots=()=>{M=n>=6?Math.min(n,MAX):n*Math.max(1,Math.floor(MAX/n));scr.forEach((s,i)=>{s.arm.visible=i<M;s.arm.rotation.y=i/M*TAU})},load=i=>{kb=!!SKILLS.items[i].keys;if(kb){keys.open(calm);return}used=SKILLS.items[i].used.filter(find);auto=used.every(u=>PROFILES.some(p=>p.name===u));idle=0;n=Math.max(1,used.length);slots()};load(0);
   const face=k=>{front=((k%M)+M)%M;const a=-front/M*TAU;to=a+Math.round((rot-a)/TAU)*TAU},near=(r=rot)=>((Math.round(-r/TAU*M)%M)+M)%M;
   const api={name:'skills',port:[1.5,4],root:g,floor:true,grid:1,fog:['#02070b',.046],get picks(){return kb?keys.picks:picks},region:.36,drag:true,tags:false,uiAt:.7,outTime:.8,glide:.3,anchor:()=>V(),
     pose:{enter:[V(-2.8,4.6,10.5),V(0,1.6,-1)],view:[V(-.3,3,7.5),V(0,2,-.3)],exit:[V(0,2.4,3.4),V(0,2.2,-3)]},fov:37,shift:[.16,0],focus:i=>SKILLS.items[i]?.keys?[V(-.3,4,6.6),V(0,1.55,-.5)]:[V(-.3,3,7.5),V(0,2,-.3)],
@@ -25,16 +25,18 @@ export default function(scene,hall){
     // show another skill: the screens switch off, the ring spins, the new projects switch on
     show(i,quick){if(quick||calm){load(i);rot=0;if(!kb)face(0);lift=kb?1:0;sw=9;return}next=i;sw=0;if(kb)keys.close();to=rot-TAU*.3},
     // bring project j to the front, whichever way round is shorter
-    turn(j){if(kb){keys.pick(j);return}let best=0,d=9;for(let k=j;k<M;k+=n){const a=-k/M*TAU,e=Math.abs(a+Math.round((rot-a)/TAU)*TAU-rot);if(e<d){d=e;best=k}}face(best)},
+    turn(j){idle=-6;if(kb){keys.pick(j);return}let best=0,d=9;for(let k=j;k<M;k+=n){const a=-k/M*TAU,e=Math.abs(a+Math.round((rot-a)/TAU)*TAU-rot);if(e<d){d=e;best=k}}face(best)},
     // d is wheel travel: 100 is one notch, which is one screen
-    spin(d){if(next!==null)return;if(kb){keys.spin(d,j=>api.onturn?.(j));return}to-=d/100*TAU/M;wh=.2;const k=near(to);if(k!==front){front=k;api.onturn?.(k%n)}},
+    spin(d){if(next!==null)return;if(kb){keys.spin(d,j=>api.onturn?.(j));return}idle=-6;to-=d/100*TAU/M;wh=.2;const k=near(to);if(k!==front){front=k;api.onturn?.(k%n)}},
     enter(x){wh=0;calm=x.calm;hall.g.visible=true;hall.level(.8);load(Math.max(0,x.sel));lift=kb?1:0;front=0;to=0;rot=calm?0:2.6;tt=calm?9:0;sw=9},leave(){hall.g.visible=false},
-    click(i){if(kb){keys.press(i);return{turn:i}}return i===front?{open:used[i%n]}:{turn:i%n}},
+    click(i){if(kb){keys.press(i);return{turn:i}}const p=PROFILES.find(p=>p.name===used[i%n]);return i===front?p?{link:p.live}:{open:used[i%n]}:{turn:i%n}},
     tick(t,dt,x){hall.tick(t);du.tick(t);tt+=dt;sw+=dt;
       if(next!==null&&sw>.52){load(next);next=null;if(!kb){rot=1.5;face(0)}}
       // for the keyboard the ring goes up into the ceiling and the hall dims
       const up=next!==null?!!SKILLS.items[next].keys:kb;lift=calm?+up:damp(lift,+up,up?5:4,dt);keys.tick(t,dt,x,lift);core.position.y=lift*5.4;core.visible=rig.visible=lift<.98;hall.level(.8-.45*lift);x.pts.forEach((p,i)=>i&&(p.intensity=(i===1?12:10)*(1-.88*lift)));
-      if(kb){}else if(x.drag&&next===null){rot+=x.dx*.0052;to=rot;held=true;front=near()}else if(held){held=false;const k=near();face(k);api.onturn?.(k%n)}
+      // a skill with only profiles turns by itself, until someone takes over or points at the front screen
+      if(auto&&!kb&&!calm&&next===null&&tt>3){if(x.drag||x.hit&&x.hit.id===front)idle=Math.min(idle,0);else if((idle+=dt)>4.5){idle=0;face(front+1);api.onturn?.(front%n,true)}}
+      if(kb){}else if(x.drag&&next===null){rot+=x.dx*.0052;to=rot;held=true;front=near()}else if(held){held=false;idle=-6;const k=near();face(k);api.onturn?.(k%n)}
       if(wh>0&&!x.drag&&(wh-=dt)<=0&&next===null)face(near(to));
       rot=damp(rot,to,tt<2.4?2:3,dt);ring.rotation.y=rot;
       // the rig comes down from the ceiling when you arrive and lifts as you leave
