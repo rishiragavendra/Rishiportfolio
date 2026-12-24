@@ -13,6 +13,9 @@ export const ME = {
   // shown by whoami in the terminal
   sub: 'Offensive security. Full stack. Still root at 3 am.',
   email: 'rishrag18@gmail.com',
+  // the key for the Contact form, from https://web3forms.com. It is meant to be public: it can only send to your own inbox.
+  // While it is empty the form uses FormSubmit, which is slower.
+  formKey: '1bf69616-75b6-4b6f-93b8-40c2f127826c',
   phone: '+91 79043 61250',
   resume: 'assets/Rishi_Ragavendra_R_Resume.pdf',
   github: 'https://github.com/rishiragavendra',
@@ -113,4 +116,4 @@ export const WINS = {
     {name: '5x CTF finalist', tag: 'Capture the flag', big: '5X FINALIST', text: 'Five finals, including 4th of 1,500+ teams at Null Origin, top 10 at PINAKA, 8th at UNI6CTF and the finals at Zodiak, VIT Vellore.'},
   ]};
 export const GALLERY = {title: 'Gallery', text: 'Competitions and the people I played them with. Drag across, or pick one to open it.', items: []};
-export const CONNECT = {title: 'Let\'s build something secure', text: 'Hiring, or have something in mind? Write to me here and it lands straight in my inbox.', note: 'Messages reach my Gmail through FormSubmit. Also, one of these dishes is blinking out of step.'};
+export const CONNECT = {title: 'Let\'s build something secure', text: 'Hiring, or have something in mind? Write to me here and it lands straight in my inbox.', note: 'Messages reach my Gmail through Web3Forms, with FormSubmit as a backup. Also, one of these dishes is blinking out of step.'};
