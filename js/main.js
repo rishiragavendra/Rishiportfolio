@@ -3,7 +3,7 @@ import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
-import {ME,ABOUT,SKILLS,PROJECTS,CERTS,WINS,GALLERY,CONNECT} from './content.js';
+import {ME,ABOUT,SKILLS,TOOLS,PROJECTS,CERTS,WINS,GALLERY,CONNECT} from './content.js';
 import {shell,solved} from './shell.js';
 import {curtain} from './opening.js';
 import {CASES} from './cases.js';
@@ -28,11 +28,13 @@ const GH='<svg viewBox="0 0 16 16" width="17" height="17" fill="currentColor" ar
 // About: words on the left, portrait on the right. Skills: the object in the middle, words left, projects right, skills along the bottom.
 const aboutPage=()=>`<div class="ab-d"></div><div class="ab-pic"><img src="assets/rishi-cutout.png" alt="Rishi Ragavendra R in a navy blazer" width="900" height="1125" draggable="false"></div><div class="ab-t"><h2>${esc(ABOUT.title)}</h2><p>${esc(ABOUT.text)}</p><div class="go"><a class="btn" href="${ME.resume}" download>Download resume</a>${ext(ME.github,'GitHub')}${ext(ME.linkedin,'LinkedIn')}</div><dl>${ABOUT.facts.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl></div>`;
 let pj=0;const skillUsed=i=>SKILLS.items[i].used.map(n=>PROJECTS.items.findIndex(p=>p.name===n)).filter(j=>j>=0);
-const skillBar=i=>{const L=skillUsed(i),j=L[pj],p=PROJECTS.items[j];if(!p)return'';return`<div class="sb"><button class="pn" data-open="${esc(p.name)}">${esc(p.name)}</button><span>${esc(p.cat)}</span>${p.repo?`<a class="rp" href="${esc(p.repo)}" target="_blank" rel="noopener" aria-label="${esc(p.name)} repository on GitHub">${GH}<span>${esc(p.repo.replace('https://github.com/',''))}</span></a>`:''}${p.live?ext(p.live,'Live site'):''}${p.study?`<button data-view="${j}" data-vk="projects" data-m="case">Case study</button>`:''}</div><div class="sn"><button data-turn="-1" aria-label="Previous project"></button><span>${pj+1} of ${L.length}</span><button data-turn="1" aria-label="Next project"></button></div>`};
-const skillsPage=()=>{pj=0;const c=0;return`<h2 class="vh">${esc(SKILLS.title)}</h2><ul class="sk-l">${SKILLS.items.map((x,i)=>`<li><button data-i="${i}" aria-pressed="${i===c}">${esc(x.name)}</button><div class="sx"><div><p>${esc(x.text)}</p><p>${esc(x.tags.join(', '))}</p></div></div></li>`).join('')}</ul><div class="sk-b" aria-live="polite">${skillBar(c)}</div>`};
+const toolBar=()=>{const t=TOOLS[pj],u=t.used||[];return`<div class="sb kb"><b class="pn">${esc(t.name)}</b><span>${esc(t.note||'Used in '+(u.length>3?`${u.slice(0,2).join(', ')} and ${u.length-2} more projects`:u.join(', ').replace(/, ([^,]*)$/,' and $1')))}</span></div><div class="sn"><button data-turn="-1" aria-label="Previous tool"></button><span>${pj+1} of ${TOOLS.length}</span><button data-turn="1" aria-label="Next tool"></button></div>`};
+const skillN=i=>SKILLS.items[i].keys?TOOLS.length:skillUsed(i).length;
+const skillBar=i=>{if(SKILLS.items[i].keys)return toolBar();const L=skillUsed(i),j=L[pj],p=PROJECTS.items[j];if(!p)return'';return`<div class="sb"><button class="pn" data-open="${esc(p.name)}">${esc(p.name)}</button><span>${esc(p.cat)}</span>${p.repo?`<a class="rp" href="${esc(p.repo)}" target="_blank" rel="noopener" aria-label="${esc(p.name)} repository on GitHub">${GH}<span>${esc(p.repo.replace('https://github.com/',''))}</span></a>`:''}${p.live?ext(p.live,'Live site'):''}${p.study?`<button data-view="${j}" data-vk="projects" data-m="case">Case study</button>`:''}</div><div class="sn"><button data-turn="-1" aria-label="Previous project"></button><span>${pj+1} of ${L.length}</span><button data-turn="1" aria-label="Next project"></button></div>`};
+const skillsPage=()=>{pj=0;const c=0;return`<h2 class="vh">${esc(SKILLS.title)}</h2><ul class="sk-l">${SKILLS.items.map((x,i)=>`<li><button data-i="${i}" aria-pressed="${i===c}">${esc(x.name)}</button><div class="sx"><div><p>${esc(x.text)}</p>${x.keys?'':`<p>${esc(x.tags.join(', '))}</p>`}</div></div></li>`).join('')}</ul><div class="sk-b" aria-live="polite">${skillBar(c)}</div>`};
 const bar2=()=>{$('.sk-b').innerHTML=skillBar(sel)};
 // step or jump to one of the current skill's projects; the ring turns to match
-const turn=(j,scene=true)=>{const n=skillUsed(sel).length;pj=(j%n+n)%n;bar2();if(scene)sets.skills.turn(pj);blip(420+pj*45)};
+const turn=(j,scene=true)=>{const n=skillN(sel);pj=(j%n+n)%n;bar2();if(scene)sets.skills.turn(pj);blip(420+(pj%12)*45)};
 // Certifications: the open one on top, the next few fading out below it
 const certKin=i=>CERTS.items.map((c,j)=>c.group===CERTS.items[i].group?j:-1).filter(j=>j>=0),NEXT=6;
 const certHead=i=>{const x=CERTS.items[i];return`<div class="ct-h"><h3>${esc(x.name)}</h3><p>${esc([x.award||x.by,x.date].filter(Boolean).join(', '))}<span class="ct-a"><button data-view="${i}" data-vk="certifications" aria-label="Open ${esc(x.name)}">Open</button>${x.more?ext(x.more,'Verify'):''}</span></p></div>`};

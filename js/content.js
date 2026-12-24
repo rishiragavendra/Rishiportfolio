@@ -37,9 +37,45 @@ export const SKILLS = {
     {name: 'Full stack', short: 'STACK', text: 'From database schema to interface: APIs, dashboards and deployment.', tags: ['React', 'Next.js', 'Node.js', 'Express', 'FastAPI', 'PostgreSQL', 'MongoDB'], used: ['EXIT', 'Honey Chain', 'METRA', 'MandateTrail', 'CredEcho', 'FloodFax AI', 'AuraCampus', 'Abyssal Sync']},
     {name: 'AI and ML', short: 'AI / ML', text: 'Models that have to explain themselves. Credit scores, flood risk and grid demand, each with the reasons attached.', tags: ['Python', 'XGBoost', 'SHAP', 'GeoPandas'], used: ['Green Grid Allocator', 'CredEcho', 'The Pink Citadel', 'CareGuard', 'FloodFax AI', 'TRACE']},
     {name: 'Blockchain', short: 'CHAIN', text: 'Contracts where cheating leaves a mark. Role-gated custody, passkey smart accounts, and tests that try to rob them.', tags: ['Solidity', 'Hardhat', 'ERC-4337', 'WebAuthn'], used: ['EXIT', 'Honey Chain']},
-    {name: 'Languages', short: 'CODE', text: 'The languages I work in, from systems code to web services.', tags: ['C', 'C++', 'Python', 'Java', 'TypeScript', 'SQL'], used: ['METRA', 'CareGuard', 'Green Grid Desktop', 'OS Lab']},
+    {name: 'Languages and tools', short: 'TOOLS', keys: true, text: 'What I build and test with, from systems code to smart contracts. Pick a key.', tags: ['Python', 'JavaScript', 'TypeScript', 'Java', 'C', 'C++', 'Solidity', 'SQL'], used: []},
     {name: 'Problem solving', short: 'DSA', text: '400 problems solved on LeetCode, with a contest rating of 1622.', tags: ['Algorithms', 'Data structures', 'DBMS', 'Networks', 'Operating systems'], used: ['OS Lab', 'CareGuard', 'Abyssal Sync']},
   ]};
+/* The keyboard on Skills, in rows of eight. The logos are one picture, assets/keys.jpg, in this same order.
+   used: the projects whose code uses it. note: shown instead when there are none. glow: the light under the key when it is picked. */
+export const TOOLS = [
+  {name: 'Python', glow: '#ffc93d', used: ['Green Grid Allocator', 'The Pink Citadel', 'MandateTrail', 'CareGuard', 'TRACE', 'METRA', 'CredEcho', 'FloodFax AI']},
+  {name: 'JavaScript', glow: '#ffc93d', used: ['EXIT', 'Honey Chain', 'Green Grid Allocator', 'CareGuard', 'TRACE', 'Abyssal Sync']},
+  {name: 'TypeScript', glow: '#4a9dff', used: ['EXIT', 'Honey Chain', 'The Pink Citadel', 'MandateTrail', 'METRA', 'CredEcho', 'FloodFax AI', 'AuraCampus']},
+  {name: 'Java', glow: '#ff8a3d', used: ['Green Grid Desktop']},
+  {name: 'C', glow: '#4a9dff', used: ['OS Lab']},
+  {name: 'C++', glow: '#4a9dff', note: 'Practised on CodeChef'},
+  {name: 'Solidity', glow: '#cfe3ea', used: ['EXIT', 'Honey Chain']},
+  {name: 'SQL', glow: '#4a9dff', used: ['TRACE', 'Green Grid Desktop', 'CredEcho', 'FloodFax AI']},
+  {name: 'HTML', glow: '#ff8a3d', used: ['Green Grid Allocator', 'CareGuard', 'TRACE', 'Abyssal Sync']},
+  {name: 'CSS', glow: '#4a9dff', used: ['EXIT', 'Honey Chain', 'Green Grid Allocator', 'The Pink Citadel', 'MandateTrail', 'CareGuard', 'TRACE', 'METRA', 'CredEcho', 'FloodFax AI', 'AuraCampus', 'Abyssal Sync']},
+  {name: 'React', glow: '#4fd6ff', used: ['EXIT', 'Honey Chain', 'The Pink Citadel', 'MandateTrail', 'METRA', 'CredEcho', 'FloodFax AI', 'AuraCampus']},
+  {name: 'Next.js', glow: '#cfe3ea', used: ['The Pink Citadel', 'MandateTrail', 'METRA', 'CredEcho', 'FloodFax AI', 'AuraCampus']},
+  {name: 'Node.js', glow: '#5fd06a', used: ['EXIT', 'Honey Chain', 'Abyssal Sync']},
+  {name: 'Express', glow: '#cfe3ea', used: ['Honey Chain', 'Abyssal Sync']},
+  {name: 'FastAPI', glow: '#2fd0b0', used: ['Green Grid Allocator', 'The Pink Citadel', 'MandateTrail', 'TRACE', 'METRA', 'CredEcho', 'FloodFax AI']},
+  {name: 'Tailwind CSS', glow: '#4fd6ff', used: ['Honey Chain', 'The Pink Citadel', 'MandateTrail', 'METRA', 'CredEcho', 'FloodFax AI', 'AuraCampus']},
+  {name: 'MongoDB', glow: '#5fd06a', used: ['Abyssal Sync']},
+  {name: 'PostgreSQL', glow: '#4a9dff', used: ['EXIT', 'Honey Chain', 'MandateTrail', 'METRA', 'FloodFax AI']},
+  {name: 'SQLite', glow: '#4a9dff', used: ['Honey Chain', 'MandateTrail', 'TRACE', 'METRA', 'Green Grid Desktop']},
+  {name: 'Docker', glow: '#4a9dff', used: ['EXIT', 'Honey Chain', 'MandateTrail', 'CareGuard', 'METRA', 'CredEcho', 'FloodFax AI']},
+  {name: 'NumPy', glow: '#4a9dff', used: ['Green Grid Allocator', 'The Pink Citadel', 'CareGuard', 'TRACE', 'CredEcho']},
+  {name: 'pandas', glow: '#9d95ff', used: ['Green Grid Allocator', 'The Pink Citadel', 'CredEcho']},
+  {name: 'scikit-learn', glow: '#ff8a3d', used: ['Green Grid Allocator', 'The Pink Citadel', 'CareGuard', 'TRACE', 'CredEcho']},
+  {name: 'XGBoost', glow: '#4a9dff', used: ['Green Grid Allocator', 'CredEcho']},
+  {name: 'Ethereum', glow: '#9fb0ff', used: ['EXIT', 'Honey Chain']},
+  {name: 'Hardhat', glow: '#ffc93d', used: ['Honey Chain']},
+  {name: 'OpenZeppelin', glow: '#9d95ff', used: ['Honey Chain']},
+  {name: 'Linux', glow: '#ffc93d', note: 'Security testing'},
+  {name: 'Burp Suite', glow: '#ff8a3d', note: 'Security testing'},
+  {name: 'Wireshark', glow: '#4a9dff', note: 'Security testing'},
+  {name: 'Metasploit', glow: '#4a9dff', note: 'Security testing'},
+  {name: 'Nmap', glow: '#7ff5dc', note: 'Security testing'},
+];
 const gh = r => 'https://github.com/rishiragavendra/' + r;
 /* live: the deployed site. shot: its picture. cover: the picture used on the Skills screens when there is no shot. embed:false = that site blocks being shown inside other pages.
    at: a place on the globe. A project with one is a beacon there; without one it gets a screen beside the globe (there is room for four).
