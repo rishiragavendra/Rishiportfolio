@@ -19,7 +19,7 @@ To hide a certificate for now, move its picture to `hidden/certifications`. Move
 Same thing with the **gallery** folder. The file name becomes the title. Pictures in `hidden/gallery` are not shown.
 
 ## Change words, projects or achievements
-Everything is in **js/content.js**. To add a live project, copy one of the first four and set `live`, `shot` (a screenshot in `assets/live`) and `repo`.
+Everything is in **js/content.js**. To add a live project, set `live`, `shot` (a 1440x900 screenshot in `assets/live`) and `repo`. Keep live projects above the ones that are not.
 Keep the live projects at the top of the list. `cat` is the line under the name and `featured: true` marks a flagship.
 
 ## Skills page

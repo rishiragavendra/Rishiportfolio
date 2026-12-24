@@ -39,7 +39,7 @@ export const CASES = {
     solution: 'A sandbox where every payment has to match a signed mandate, every field remembers where it came from, and a person approves the exact payload that runs.',
     features: ['Ed25519-signed mandates with limits, expiry and revocation', 'A lineage graph that traces each field back to its source', 'Single-use approvals tied to one exact payload', 'A security lab with ten attack and seven benign scenarios'],
     engineering: ['Deterministic policy checks before anything runs, then checked again at execution', 'Hash-chained, individually signed audit records that can be exported and verified', 'Budget updates tested against a real two-connection race', 'Agent tools through the MCP SDK, plus a REST gateway'],
-    status: 'Local prototype. Synthetic data and simulated payments only.',
+    status: 'Live as a shared public demo. Synthetic data and simulated payments only.',
     stack: ['Python', 'Next.js', 'PostgreSQL', 'SQLite', 'MCP', 'Docker']},
   'CareGuard': {
     problem: 'In an emergency the closest hospital is not always the right one. It may have no ICU bed, no free scanner or a queue at the door.',
