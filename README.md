@@ -1,5 +1,13 @@
 # Rishi Ragavendra R, 3D portfolio
 
+My portfolio as a walk through a 3D server hall: a ring of live project screens, a keyboard of the tools I use, and a robot arm that hands you my certificates.
+
+[![The portfolio](assets/social.jpg)](https://rishiragavendraportfolio.vercel.app)
+
+**Live:** https://rishiragavendraportfolio.vercel.app
+
+Built with Three.js and plain JavaScript modules, with no framework and no bundler.
+
 ## Run it
 Double-click **run.bat**. Your browser opens by itself. Nothing needs to be installed. Keep the black window open while you look at the site.
 

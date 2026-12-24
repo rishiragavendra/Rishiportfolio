@@ -62,11 +62,4 @@ export const CASES = {
     engineering: ['XGBoost model with SHAP-style factor explanations', 'FastAPI service with JWT roles, PostgreSQL and Redis', 'The whole stack starts with one Docker command'],
     status: 'Built for the IDBI Hackathon, Track 03. Trained on synthetic data, and the GST, UPI and account connectors are mocks.',
     stack: ['XGBoost', 'FastAPI', 'Next.js', 'PostgreSQL', 'Redis', 'Docker']},
-  'Green Grid Desktop': {
-    problem: 'The web simulator needed Python and a browser. This version runs as one native desktop app and keeps its own history.',
-    solution: 'A Java rebuild of the grid with its own dispatch engine, an embedded database and a window for every part of the system.',
-    features: ['Replays real city demand and weather hour by hour', 'What-if scenarios such as a heatwave or retiring coal', 'Dispatch history with CSV export', 'A built-in SQL console'],
-    engineering: ['The SQL console uses a separate read-only connection and accepts a single SELECT or WITH statement', 'Datasets load through batched inserts in one transaction', 'Scenarios run on cloned grids, so they never touch the live one'],
-    status: 'Desktop app. Needs JDK 21 or newer.',
-    stack: ['Java', 'Swing', 'JDBC', 'SQLite']},
 };
